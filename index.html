@@ -119,6 +119,74 @@
     
     
     <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/12/01/MCP%E7%94%A8%E4%B8%8D%E8%B5%B7%E6%97%B6-%E4%B8%80%E4%B8%AA%E8%BE%93%E5%85%A5%E4%B8%AD%E7%AB%8B%E7%9A%84UI%E8%BF%98%E5%8E%9F%E5%BA%A6%E6%A0%B8%E9%AA%8C%E5%99%A8/">
+        <p class="h4 index-header">MCP 用不起时：一个输入中立的 UI 还原度核验器</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「把 UI 还原度的判断，从昂贵的采集端里拆出来」的实践记录。上一篇讲我用蓝湖 MCP + Lookin MCP 搭了「设计稿 → 代码 → 真机验证」的闭环。这一篇讲闭环里最容易被忽略、却最该独立的一层——核验器本身：当设计平台的 MCP 要付费席位、当运行端工具跑不起来时，怎么用一个不依赖任何平台、不会撒谎的离线工具，把「这个 UI 到底还原没还原」判清楚，并且支持一轮一轮改、一轮一轮复验。文章讲两件事：为什么核验器要和采集端解耦，以及「不撒谎」这三个字在代码里到底是怎么落地的。
+
+一、先接上一篇：闭环成了，但采集端是有代价的上一篇《从 MCP 到 Harness》里，两套 harness 各管一端：
+
+
+
+
+蓝湖 MCP（lanhu-harness）
+Lookin MCP（lookin-harness）
+
+
+
+管什么
+设计源头：需求文档、设计稿识别
+运行端：真机&#x2F;模拟器实时视图层级
+
+
+解决什么
+AI 读得懂需求、看得见设计
+AI 验得了实现、对得上真机
+
+
+闭环是通的。但真正天天用下来，会发现采集端本身是有门槛、有成本的：
+
+设计平台的 MCP 越来越贵。 </div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-12-01&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/MCP">MCP</a>&nbsp;
+          
+            <a href="/tags/UI%E8%BF%98%E5%8E%9F%E5%BA%A6">UI还原度</a>&nbsp;
+          
+            <a href="/tags/Harness">Harness</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
       <a href="/2026/11/24/%E7%BB%99%E4%B8%80%E7%BE%A4AI%E6%89%A7%E8%A1%8C%E8%80%85%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%A4%A7%E8%84%91-DevKB%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E6%88%98/">
         <p class="h4 index-header">给一群 AI 执行者建一个&#34;项目大脑&#34;：DevKB 的设计与实战</p>
         
@@ -615,57 +683,6 @@ Harness 层：在能力之上做一层项目无关的封装——命令行入口
             <a href="/tags/MCP">MCP</a>&nbsp;
           
             <a href="/tags/AI%20%E5%BC%80%E5%8F%91">AI 开发</a>&nbsp;
-          
-        
-      </div>
-    </div>
-  </div>
-
-  <div class="row mb-4 mx-auto">
-    
-    
-    <div class="col-12 col-md-8 m-auto">
-      <a href="/2026/08/26/%E5%BC%80%E6%BA%90HexoBlogStarter/">
-        <p class="h4 index-header">我把&#34;发博客&#34;这件事开源了：一个人和 AI 都能用的工具包</p>
-        
-        
-          
-        
-        <div class="index-excerpt" >
-          <div class="index-text mb-1">一、起因：一个文件夹引发的思考前两天发博客的时候我突然意识到一件事：我这套 Hexo 博客环境，从安装依赖、配置主题、写文章到部署上线，整个流程已经被 AI 跑得很顺了——顺到我自己都快要记不住具体命令了。
-然后我就冒出一个想法：既然这套东西对我来说已经是”一键”的，为什么不把它打包出来，让别人也能一键拥有？
-于是有了这个项目：HexoBlogStarter —— 一个开箱即用的 Hexo 博客工具包，内置 Fluid 主题，clone 下来改 3 处配置，10 分钟就能拥有自己的博客。
-但它真正有意思的地方不在”又一个 Hexo 模板”，而在于它的设计思路。
-二、双通道设计：README 给人看，AGENTS.md 给 AI 看这个仓库里有两份”说明书”：
-
-README.md —— 传统的，给人类看的教程：四步上手、目录结构、FAQ
-AGENTS.md —— 给 AI Agent 看的操作手册：环境怎么装、文章怎么发、故障怎么排查、红线是什么
-
-为什么要专门给 AI 写一份？因为这是我上一篇文章里那个观点的又一次实践：Markdown 正在同时成为人和 AI 的共同语言。
-拿到这个</div>
-        </div>
-      </a>
-
-      <div>
-        
-          <i class="iconfont icon-riqi2"></i>&nbsp;2026-08-26&nbsp;&nbsp;
-        
-        
-          <i class="iconfont icon-inbox"></i>
-          
-            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
-          &nbsp;
-        
-        
-          <i class="iconfont icon-tag"></i>
-          
-            <a href="/tags/AI">AI</a>&nbsp;
-          
-            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
-          
-            <a href="/tags/Hexo">Hexo</a>&nbsp;
-          
-            <a href="/tags/%E5%BC%80%E6%BA%90">开源</a>&nbsp;
           
         
       </div>
