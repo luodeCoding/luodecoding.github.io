@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>AI 时代，比开发经验更重要的三件事：细心、负责、钻研 ~ Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+              <br>
+              <p class="mt-3">星期一, 八月 24日 2026, 10:55 上午</p>
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-md">
+      <div class="py-5 z-depth-3" id="board">
+        <div class="post-content mx-auto">
+          <div class="markdown-body">
+            <h2 id="一、一个正在发生的变化"><a href="#一、一个正在发生的变化" class="headerlink" title="一、一个正在发生的变化"></a>一、一个正在发生的变化</h2><p>这两年，几乎每个程序员都能明显感觉到：写代码这件事本身，正在变得越来越”便宜”。</p>
+<p>以前需要一个下午才能搭出来的 CRUD 接口，现在 AI 几分钟就生成好了；以前要翻半天文档才能搞懂的 API 用法，现在问一句就有答案。代码的”产量”不再是瓶颈，甚至某种程度上，<strong>经验带来的”写代码速度优势”正在被 AI 拉平</strong>。</p>
+<p>一个工作三年的工程师和一个工作十年的工程师，在 AI 的辅助下，产出代码的速度可能差不了太多。</p>
+<p>那差距在哪里？</p>
+<p>我的观察是：差距转移到了<strong>代码之外的地方</strong>。AI 可以生成代码，但它生成的代码对不对、合不合适、上线后会不会出事，仍然需要人来判断和兜底。于是，有三种品质变得比”开发经验”本身更重要了——<strong>细心、负责任、肯钻研</strong>。</p>
+<h2 id="二、细心：AI-时代的核心竞争力是”审稿子”的能力"><a href="#二、细心：AI-时代的核心竞争力是”审稿子”的能力" class="headerlink" title="二、细心：AI 时代的核心竞争力是”审稿子”的能力"></a>二、细心：AI 时代的核心竞争力是”审稿子”的能力</h2><p>用过 AI 写代码的人都知道一个事实：AI 生成的代码，<strong>看起来总是对的</strong>。</p>
+<p>它语法工整、命名规范、注释齐全，甚至自信满满。但里面可能藏着一个空指针隐患、一个边界条件没处理、一个被”幻觉”出来的不存在的 API。AI 不会为自己的错误心虚，它错得理直气壮。</p>
+<p>这就意味着，工程师的工作重心正在从”写代码”转向”审代码”：</p>
+<ul>
+<li>这段代码在并发下有没有问题？</li>
+<li>它引用的这个方法，在我们项目的版本里真的存在吗？</li>
+<li>这个边界条件（空值、超长输入、时区、金额精度）处理了吗？</li>
+</ul>
+<p><strong>粗心的人在 AI 时代会被放大。</strong> 以前粗心，bug 是自己写的，多少还有点印象；现在粗心，是把 AI 埋的雷原封不动地点了”接受”，直接送上生产环境。</p>
+<p>细心不再只是一种”好习惯”，它变成了核心竞争力——因为未来工程师最大的价值，就是当那个<strong>最后一道把关的人</strong>。</p>
+<h2 id="三、负责任：AI-不会背锅，背锅的永远是人"><a href="#三、负责任：AI-不会背锅，背锅的永远是人" class="headerlink" title="三、负责任：AI 不会背锅，背锅的永远是人"></a>三、负责任：AI 不会背锅，背锅的永远是人</h2><p>第二个变化是关于责任心的。</p>
+<p>AI 生成了一段有 bug 的代码，线上出了事故，老板会找谁？不会是 AI。</p>
+<p>AI 没有责任意识，它不会因为上线前夜而多检查一遍，不会因为这是涉及用户资金的功能而格外谨慎，更不会在出事后主动复盘。**”对结果负责”这件事，AI 时代不仅没有消失，反而因为产出变快而更加稀缺。**</p>
+<p>负责任在 AI 时代有几个具体的表现：</p>
+<ol>
+<li><strong>提交前自己跑一遍。</strong> AI 给的代码，至少亲手验证过再提交，而不是”看起来能跑”就合并。</li>
+<li><strong>把边界当成分内事。</strong> 监控、日志、异常处理、回滚方案——AI 很少主动帮你考虑这些”不出彩但保命”的部分，而这些恰恰是负责和应付的分水岭。</li>
+<li><strong>敢说”这里我不确定”。</strong> AI 永远自信，但靠谱的工程师知道什么时候该停下来确认，而不是带着侥幸心理上线。</li>
+</ol>
+<p>说到底，经验可以被 AI 拉平，但”这个人靠不靠谱”是一种信任资产，只会越来越值钱。</p>
+<h2 id="四、钻研：AI-给了答案，但没给理解"><a href="#四、钻研：AI-给了答案，但没给理解" class="headerlink" title="四、钻研：AI 给了答案，但没给理解"></a>四、钻研：AI 给了答案，但没给理解</h2><p>第三个品质是钻研精神。</p>
+<p>AI 最大的”副作用”之一，是让人很容易停在”能用就行”的层面：报错了，问 AI，改一下，不报了，收工。问题解决了，但<strong>为什么错、原理是什么、下次怎么避免</strong>，完全没有沉淀下来。</p>
+<p>久而久之，人和人的差距就拉开了：</p>
+<ul>
+<li>一种人用 AI 后，产出变快了，理解力也在变深——因为他会追问 AI”为什么这么做”，会去看源码验证 AI 的说法，会把 AI 当成一个随叫随到的老师。</li>
+<li>另一种人用 AI 后，产出也变快了，但大脑在退化——他把 AI 当成一个不用动脑的黑盒，复制粘贴，祈祷上线。</li>
+</ul>
+<p>AI 时代最有意思的悖论就在这里：<strong>获取答案的成本趋近于零，所以”真正理解”反而成了稀缺品。</strong> 当系统出现一个 AI 解决不了的诡异问题时（一定会有的），能救场的，只能是那个对底层原理钻研得足够深的人。</p>
+<h2 id="五、写在最后"><a href="#五、写在最后" class="headerlink" title="五、写在最后"></a>五、写在最后</h2><p>我不是想说开发经验不重要了——经验依然重要，它决定了你判断 AI 输出好坏的速度。</p>
+<p>但我想说的是，经验的”护城河”正在变浅，而另外三样东西的护城河在变深：</p>
+<table>
+<thead>
+<tr>
+<th>品质</th>
+<th>AI 时代为什么更值钱</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>细心</strong></td>
+<td>AI 的产出需要人把关，粗心会被成倍放大</td>
+</tr>
+<tr>
+<td><strong>负责任</strong></td>
+<td>AI 不会为结果负责，靠谱成为稀缺的信任资产</td>
+</tr>
+<tr>
+<td><strong>钻研</strong></td>
+<td>答案唾手可得，真正的理解力反而稀缺</td>
+</tr>
+</tbody></table>
+<p>AI 让”把代码写出来”变得容易，也让”成为一个值得信赖的工程师”这件事的定义，回归到了它本来的样子。</p>
+<p>工具越强，对人的要求其实越高。</p>
+<hr>
+<p><em>你怎么看待 AI 时代的工程师竞争力？欢迎留言讨论。</em></p>
+
+            <hr>
+          </div>
+          <br>
+          <div>
+            
+              <p>
+                <i class="iconfont icon-inbox"></i>
+                
+                  <a class="hover-with-bg" href="/categories/%E9%9A%8F%E7%AC%94%E6%80%9D%E8%80%83">随笔思考</a>
+                  &nbsp;
+                
+              </p>
+            
+            <p>
+              <i class="iconfont icon-tag"></i>
+              
+                <a class="hover-with-bg" href="/tags/AI">AI</a>
+              
+                <a class="hover-with-bg" href="/tags/%E7%A8%8B%E5%BA%8F%E5%91%98%E6%88%90%E9%95%BF">程序员成长</a>
+              
+                <a class="hover-with-bg" href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>
+              
+            </p>
+            
+              <p class="note note-warning">本博客所有文章除特别声明外，均采用 <a target="_blank" href="https://zh.wikipedia.org/wiki/Wikipedia:CC_BY-SA_3.0%E5%8D%8F%E8%AE%AE%E6%96%87%E6%9C%AC" rel="nofollow noopener noopener">CC BY-SA 3.0协议</a> 。转载请注明出处！</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-none d-lg-block col-lg-2 toc-container">
+      
+  <div id="toc">
+    <p class="h4"><i class="far fa-list-alt"></i>&nbsp;目录</p>
+    <div id="tocbot"></div>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- custom -->
+
+
+<!-- Comments -->
+<div class="col-lg-7 mx-auto nopadding-md">
+  <div class="container comments mx-auto" id="comments">
+    
+  </div>
+</div>
+
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+  
+    <script src="/lib/tocbot/tocbot.min.js" ></script>
+  
+  <script src="/js/post.js" ></script>
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "AI 时代，比开发经验更重要的三件事：细心、负责、钻研&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

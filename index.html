@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 100vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+          </div>
+
+          
+            <div class="scroll-down-bar">
+              <i class="fa fa-angle-down scroll-down-arrow"></i>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-md">
+        <div class="py-5 z-depth-3" id="board">
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/12/16/%E7%BB%99%E5%A4%9A%E4%B8%AAAI%E5%B7%A5%E5%85%B7%E5%BB%BA%E5%85%B1%E4%BA%AB%E9%A1%B9%E7%9B%AE%E8%AE%B0%E5%BF%86-project-ai-memory/">
+        <p class="h4 index-header">项目记忆只有一份：给多个 AI 工具建共享记忆仓 project-ai-memory</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「给多个 AI 工具建一份共享的项目记忆仓」的实践记录。从「换个工具记忆就断」的问题出发，讲清 .ai-memory/ 的书本式结构、单一真源加软链桥接、.git/info/exclude 本机隔离三个机制，以及拿 8 个现役项目实测后得出的结论：取它的结构与规则，别直接跑它的脚本。
+
+一、问题：换个工具，记忆就断了我现在同时用好几个 AI 编程工具：Claude Code、Qoder、Cursor、Antigravity（Gemini）、Hermes 下的子 Agent，还有一堆临时接进来的执行者。每个工具都有自己的”项目记忆”位置——Qoder 下面一个目录、Claude Code 下面 .claude/、Cursor 靠 rules 文件、Antigravity 认 GEMINI.md。
+用了两个月，问题很具体：
+
+记忆跟着工具走，不跟项目走。我在 Qoder 里聊清楚的实现约定，换到 Claude Code 要重说一遍；明天换 Cursor 再重说一遍。
+同一份东西抄五遍。每个工具各存一份，很快就五份内容不一样，没有哪份是准的。
+想往团队仓库里放点「我自己的 AI 笔</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-12-16&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/Agent">Agent</a>&nbsp;
+          
+            <a href="/tags/AI%E8%AE%B0%E5%BF%86">AI记忆</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/12/04/%E5%BD%93%E7%A8%8B%E5%BA%8F%E5%91%98%E5%8F%AF%E4%BB%A5%E5%83%8F%E4%BA%91%E6%9C%8D%E5%8A%A1%E4%B8%80%E6%A0%B7%E8%B4%AD%E4%B9%B0/">
+        <p class="h4 index-header">当&#34;程序员&#34;可以像云服务一样购买：聊聊程序员的去向</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇不聊技术的观点文。我一直有个预测：数字员工会先在大厂落地，然后像云服务一样被中小企业按订阅买走。这篇想聊的不是 AI 有多强，而是这件事普遍发生之后，被替代的人去哪、房贷怎么办、以及我认为该怎么解。
+
+一、我的预测：数字员工会先在大厂落地这个预测现在已经不算预测了，大厂都在做，我自己每天也在用 AI 执行者干活。
+但我想先把一件事说清楚：先被替代的不是”岗位”，是”任务”。
+写一个增删改查接口、补一批测试用例、改一个明确的 bug、出一份接口文档——这些能被清晰描述的任务，AI 已经做得有模有样。一个岗位是由一堆任务组成的，当这个岗位里大部分任务都能被 AI 接管时，岗位级的替代就自然发生了。它不是某一天突然到来，而是一点一点累积过阈值的。
+所以大厂的路径大概率是：先用 AI 接管任务，人留下来做验收和兜底；然后发现验收和兜底需要的人越来越少，编制就慢慢缩了。
+二、然后，小公司会像买云服务一样买”数字员工包”这是我认为更关键的一步。
+今天一个创业公司要做产品，得招 iOS、安卓、后端、前端，一个萝卜一个坑。但当大厂把数字员工打磨成熟之后，它一定会把这套能力打包卖出去——就像当年把</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-12-04&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E8%A7%82%E7%82%B9">观点</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%B0%E5%AD%97%E5%91%98%E5%B7%A5">数字员工</a>&nbsp;
+          
+            <a href="/tags/%E8%A1%8C%E4%B8%9A%E8%A7%82%E5%AF%9F">行业观察</a>&nbsp;
+          
+            <a href="/tags/%E8%A7%82%E7%82%B9">观点</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/12/03/%E4%B8%80%E8%A1%8Cenv%E9%85%8D%E7%BD%AE%E8%AE%A9RAG%E9%87%8D%E6%8E%92%E5%99%A8%E9%9D%99%E9%BB%98%E9%99%8D%E7%BA%A7%E4%BA%86%E4%B8%80%E4%B8%AA%E5%A4%9A%E6%9C%88/">
+        <p class="h4 index-header">一行 .env 让我的 RAG 重排器静默降级了一个多月</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「配置声称的状态 ≠ 系统真实状态」的事故复盘。一行看似无害的离线开关，让 RAG 系统精度最高的那级检索静默关闭了两个多月，而测试全绿。本文讲两件事：事故怎么发生、怎么发现，以及修复路上踩到的两个依赖库行为坑。
+
+事故现场：测试全绿，但重排器早就不在工作了我们的药店 Agent 系统里，检索是三级架构：向量检索 + BM25 + 交叉编码器重排（BAAI/bge-reranker-base，~1.1GB）。重排是精度最高的那一级，也是最后那道关。
+7 月底的一次性能优化里，我们在 .env 写下了这行配置：
+1HF_HUB_OFFLINE=1
+
+注释写着：**”模型已缓存，跳过远程检查”**。
+问题在于——模型从来没进过缓存。
+9 月底做例行盘查时才发现：~/.cache/huggingface/hub/ 目录下只有另一个无关模型，bge-reranker-base 压根不存在。也就是说，这两个多月里，每次服务启动，重排器尝试加载 → 失败 → 静默降级到关键词重合度打分。整个系统的精排能力一直是关着的。
+最让人后背发凉的是：测试全绿。因为降级路径不报错、不抛异常，关键词打</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-12-03&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/Agent">Agent</a>&nbsp;
+          
+            <a href="/tags/RAG">RAG</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E7%A8%8B%E7%BA%AA%E5%BE%8B">工程纪律</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/12/01/MCP%E7%94%A8%E4%B8%8D%E8%B5%B7%E6%97%B6-%E4%B8%80%E4%B8%AA%E8%BE%93%E5%85%A5%E4%B8%AD%E7%AB%8B%E7%9A%84UI%E8%BF%98%E5%8E%9F%E5%BA%A6%E6%A0%B8%E9%AA%8C%E5%99%A8/">
+        <p class="h4 index-header">MCP 用不起时：一个输入中立的 UI 还原度核验器</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「把 UI 还原度的判断，从昂贵的采集端里拆出来」的实践记录。上一篇讲我用蓝湖 MCP + Lookin MCP 搭了「设计稿 → 代码 → 真机验证」的闭环。这一篇讲闭环里最容易被忽略、却最该独立的一层——核验器本身：当设计平台的 MCP 要付费席位、当运行端工具跑不起来时，怎么用一个不依赖任何平台、不会撒谎的离线工具，把「这个 UI 到底还原没还原」判清楚，并且支持一轮一轮改、一轮一轮复验。文章讲两件事：为什么核验器要和采集端解耦，以及「不撒谎」这三个字在代码里到底是怎么落地的。
+
+一、先接上一篇：闭环成了，但采集端是有代价的上一篇《从 MCP 到 Harness》里，两套 harness 各管一端：
+
+
+
+
+蓝湖 MCP（lanhu-harness）
+Lookin MCP（lookin-harness）
+
+
+
+管什么
+设计源头：需求文档、设计稿识别
+运行端：真机&#x2F;模拟器实时视图层级
+
+
+解决什么
+AI 读得懂需求、看得见设计
+AI 验得了实现、对得上真机
+
+
+闭环是通的。但真正天天用下来，会发现采集端本身是有门槛、有成本的：
+
+设计平台的 MCP 越来越贵。 </div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-12-01&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/MCP">MCP</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a>&nbsp;
+          
+            <a href="/tags/UI%E8%BF%98%E5%8E%9F%E5%BA%A6">UI还原度</a>&nbsp;
+          
+            <a href="/tags/Harness">Harness</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/11/24/%E7%BB%99%E4%B8%80%E7%BE%A4AI%E6%89%A7%E8%A1%8C%E8%80%85%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%A4%A7%E8%84%91-DevKB%E8%AE%BE%E8%AE%A1%E4%B8%8E%E5%AE%9E%E6%88%98/">
+        <p class="h4 index-header">给一群 AI 执行者建一个&#34;项目大脑&#34;：DevKB 的设计与实战</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「多 AI 执行者协作的状态管理」的实践记录：真相源留在 markdown，数据库只做可丢弃的索引，看板只建议不越权。讲清 DevKB 的设计决策与两周实战里踩的坑。
+
+
+脱敏状态：正文已用化名（项目A&#x3D;在做的社区 App、某车厂项目、机器狗项目等），发布前按文末清单再过一遍
+
+
+一、问题：AI 多了，记忆碎了我现在同时养着几个 AI 编码执行者——Kimi、ZCode、Qoder、WorkBuddy，各有额度窗口和擅长面。白天我拍板，夜里它们自动领卡干活，早上我验收。听起来很美，但跑了一个月后，真正的瓶颈不是 AI 的编码能力，而是状态管理：
+
+每个项目的任务卡、执行日志、阻塞项、Bug 散落在各自的 markdown 文件里，格式还不完全一样
+我想知道”现在哪个执行者闲着、哪张卡能派、哪个项目在等外部”，得翻四五个目录
+跨项目问一句”上周修过类似的崩溃吗”，没有任何东西能回答
+更糟的是双写风险：如果看板自己存一份状态，项目 md 改了它不知道，两边很快各说各话
+
+一句话：多个 AI 执行者缺一个共享大脑，而这个大脑不能变成第二个真相源。
+二、核心决策：md 是真</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-11-24&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI%20Agent">AI Agent</a>&nbsp;
+          
+            <a href="/tags/%E5%A4%9AAgent%E5%8D%8F%E4%BD%9C">多Agent协作</a>&nbsp;
+          
+            <a href="/tags/%E7%9F%A5%E8%AF%86%E7%AE%A1%E7%90%86">知识管理</a>&nbsp;
+          
+            <a href="/tags/SQLite">SQLite</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/11/12/%E8%AE%A9AI%E5%B0%8F%E9%98%9F%E4%B8%8A%E5%A4%9C%E7%8F%AD-%E6%97%A0%E4%BA%BA%E5%80%BC%E5%AE%88%E6%B5%81%E6%B0%B4%E7%BA%BF%E6%80%8E%E4%B9%88%E5%81%9A%E5%88%B0%E6%97%A9%E4%B8%8A%E8%B5%B7%E6%9D%A5%E6%B4%BB%E5%B9%B2%E5%AE%8C%E4%BA%86/">
+        <p class="h4 index-header">让 AI 小队上夜班：无人值守流水线怎么做到早上起来活干完了</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+前两篇讲了为什么把散装 AI 工具拼成小队、任务卡长什么样。这篇是实战篇：怎么让这支小队在你睡觉的时候自己干活，早上起来活已经干完了。讲两件事——无人值守流水线由哪几块拼成、真正跑起来踩过的坑。所有数据来自一次真实的夜间运行，不是设想。
+
+一、先看一次真实的夜班不画饼，先放战绩。某天晚上到第二天凌晨，这条流水线的实际运行记录：
+
+
+
+时间
+发生了什么
+
+
+
+23:00
+额度窗口开启，自动派发启动
+
+
+01:27–02:02
+第一批任务卡陆续收口
+
+
+03:00–03:55
+崩溃面扫描、无障碍走查等卡完成
+
+
+04:39
+最后一次模型调用，额度基本打光
+
+
+08:30
+晨间战报自动推送：完成 25 张、受阻 4 张、剩余待领 14 张
+
+
+连续跑了约 5 小时 40 分钟，把 3 亿单位的夜间额度用到只剩万分之零点五，收口十几张任务卡，全程没有人干预。我早上起来看到的是一条汇总消息，而不是一堆待处理的报错。
+这不是 demo。是每天都在跑的东西。下面拆它是怎么拼起来的。
+二、流水线由哪几块拼成四个角色，各管一摊：
+
+
+
+块
+谁
+干什么
+
+
+
+大脑
+Hermes（本地常驻 AI 助手）
+</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-11-12&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81">工作流</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/10/19/%E8%8D%AF%E5%BA%97%E6%99%BA%E8%83%BDAgent%E7%B3%BB%E7%BB%9F-%E4%B8%80%E4%B8%AALangGraph%E4%B8%8ERAG%E7%9A%84%E7%94%9F%E4%BA%A7%E7%BA%A7%E8%90%BD%E5%9C%B0%E6%A0%B7%E6%9C%AC/">
+        <p class="h4 index-header">药店智能 Agent 系统：一个 LangGraph + RAG 的生产级落地样本</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「药店智能 Agent 系统」的实践记录。这是我自己独立开发的全栈 AI Agent 项目：LangGraph 编排 11 节点工作流 + 三级 RAG（向量 &#x2F; BM25 &#x2F; 交叉编码重排）+ Function Calling 工具系统 + Guardrails + 真 SSE 流式输出，知识库 702 条，一套 FastAPI 服务端加 Web 前端。这篇是系列总纲，讲清楚系统长什么样、为什么这么设计，以及后续会拆开的几个技术点。
+
+一、为什么是药店？选药店场景不是随手挑的。
+Agent 落地最常见的形态就是客服助手——LangChain《State of AI Agents》报告里，客服场景占了生产用例的 45.8%。药店恰好是客服助手的理想样本：
+
+有真实检索需求：顾客问药，回答必须基于可靠的药品知识，不能靠模型硬编——RAG 的天然落地场；
+有工具调用场景：查库存、查销售、查药品相互作用，需要接数据、接 SQL，而不是纯聊天；
+有安全底线：医药回答错不得，幻觉检测、来源引用、Guardrails 都是刚需，正好把”安全”这个面试必考点做扎实。
+
+</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-10-19&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/RAG">RAG</a>&nbsp;
+          
+            <a href="/tags/AI%20Agent">AI Agent</a>&nbsp;
+          
+            <a href="/tags/LangGraph">LangGraph</a>&nbsp;
+          
+            <a href="/tags/FastAPI">FastAPI</a>&nbsp;
+          
+            <a href="/tags/Python">Python</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/10/19/%E4%BB%BB%E5%8A%A1%E5%8D%A1%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7%EF%BC%9A%E6%8B%86%E5%8D%A1%E3%80%81%E6%B4%BE%E6%B4%BB%E3%80%81%E9%AA%8C%E6%94%B6%E7%9A%84%E5%AE%8C%E6%95%B4%E6%B5%81%E7%A8%8B/">
+        <p class="h4 index-header">任务卡长什么样：拆卡、派活、验收的完整流程</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+上篇讲了为什么要把散装的 AI 工具拼成一支小队。这篇是落地篇：任务卡到底长什么样、怎么派下去、怎么验收，以及真正跑起来之后踩过的坑。
+
+一、一张图看懂全流程先放全貌，后面逐段拆：
+12345678910111213141516171819202122232425262728flowchart TD    A[需求/缺陷/新功能] --&gt; B&#123;能派 AI 做吗?&#125;    B -- 否 --&gt; B1[自己直做或等条件]    B -- 是 --&gt; C[写任务卡入收件箱]    C --&gt; C1&#123;写卡前四查&#125;    C1 --&gt; C1a[工作区是否干净]    C1 --&gt; C1b[编号防撞]    C1 --&gt; C1c[现状核实 防重复派卡]    C1 --&gt; C1d[文件锁]    C1 --&gt; D[卡结构六要素]    D --&gt; E&#123;选派发通道&#125;    E -- 有 CLI --&gt; E1[headless / 直发]    E -- 无 CLI --&g</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-10-19&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81">工作流</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/10/14/Kimi%E3%80%81ZCode%E3%80%81Qoder%E3%80%81WorkBuddy%20%EF%BC%8B%20%E4%B8%80%E4%B8%AA%E6%9C%AC%E5%9C%B0%E7%AE%A1%E5%AE%B6%EF%BC%9A%E7%AE%A1%E9%A1%B9%E7%9B%AE%E3%80%81%E6%B4%BE%E6%B4%BB%E3%80%81%E9%AA%8C%E6%94%B6%EF%BC%8C%E4%BA%BA%E5%8F%AA%E6%8B%8D%E6%9D%BF/">
+        <p class="h4 index-header">Kimi、ZCode、Qoder、WorkBuddy ＋ 一个本地管家：管项目、派活、验收，人只拍板</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「让本地跑着的 Hermes 当管家，把 Kimi、ZCode、Qoder、WorkBuddy 这些我用过的 AI 编码工具的免费额度拼成一支小队」的想法记录。这篇是预告，不讲实现细节，讲为什么这么想：免费额度为什么值得拼、管家管什么、人和 AI 怎么分工、边界划在哪。
+
+一、起因：工具很多，但都是「散装」的这两年 AI 编码工具一个接一个冒出来，Kimi、ZCode、Qoder、WorkBuddy……几乎每家都给免费额度。白给的东西，道理上讲，等于白嫖了一支外包小队。
+但用起来很快发现问题：这些工具全是散装的。
+
+额度分散。 这个用完了那个还有，全靠手动切，忘一次就浪费一次。
+项目分散。 手上有好几个项目在推进，每个干到哪个节点了，全靠记忆。
+上下文断裂。 换个工具，得把需求从头再讲一遍。
+
+转折点在于：我电脑上常年挂着一个本地 AI 助手 Hermes。它已经能理解需求、跑定时任务、记得我的习惯和红线。那为什么不干脆让它当调度员，把所有工具管起来？
+二、核心想法：管家不写代码，管家派活一句话讲清楚：Hermes 不直接写代码，它管「谁来做」。
+流程是这样的：丢一句话需求 </div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-10-14&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
+          
+            <a href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81">工作流</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/09/22/AI%E5%86%99%E7%9A%84%E8%B6%8A%E5%A4%9A%E8%B6%8A%E8%A6%81%E7%BB%83%E8%AF%BB%E4%BB%A3%E7%A0%81%E5%AE%9A%E6%9E%B6%E6%9E%84/">
+        <p class="h4 index-header">AI 写的越多，越要学「框架层」：系统搭好底座，AI 写业务才扎实</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+一篇关于「AI 大量代写代码之后，自己写代码的能力会弱化，所以要把学习重心上移到框架层」的实践记录。讲四件事：为什么该学的是框架层而不是细节 API、怎么系统学框架、怎么指挥 AI 搭出坚固的架子，以及底座扎实之后 AI 写业务为什么更稳。
+
+一、承认一个不舒服的事实：写的手感会弱化现在我的日常开发，大部分代码不是自己敲的，而是「需求 → 派卡 → AI 写 → 我来验收」。这个流程效率很高，但有一个副作用我观察了很久，也跟不少同行聊过：手写代码的能力，确实在钝化。
+具体来说，弱化发生在三个地方：
+
+语法和 API 的记忆在衰减。 以前闭着眼睛能写的 API，现在会习惯性去问 AI；不是不会，是”想不起来”，大脑的检索路径被”问一下就有答案”替代了。
+调试直觉在变钝。 以前定位 bug 靠的是对代码的熟悉和手感，现在下意识就是”把报错丢给 AI”。定位问题的肌肉记忆，用进废退。
+对代码的”所有权感”在下降。 不是我亲手写的代码，出了问题第一反应是”看看 AI 写的什么”，而不是”我哪写错了”。
+
+但我要先说清楚：对抗这个趋势是徒劳的。 AI 写代码是回不去的方向，回到”全部手写”既不</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-09-22&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E9%9A%8F%E7%AC%94%E6%80%9D%E8%80%83">随笔思考</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E7%A8%8B%E5%BA%8F%E5%91%98%E6%88%90%E9%95%BF">程序员成长</a>&nbsp;
+          
+            <a href="/tags/%E6%A1%86%E6%9E%B6">框架</a>&nbsp;
+          
+            <a href="/tags/%E6%9E%B6%E6%9E%84">架构</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <nav aria-label="index posts navigation">
+    <ul class="pagination pg-blue justify-content-center mt-5">
+      
+      
+        <li class="page-item">
+          <a class="page-link" href="/page/2/#board">下一页</a>
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "More Than a Coder&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

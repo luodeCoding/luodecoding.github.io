@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>RxSwift、Alamofire、Moya和HandyJson的结合使用 ~ Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+              <br>
+              <p class="mt-3">星期五, 四月 19日 2019, 11:59 中午</p>
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-md">
+      <div class="py-5 z-depth-3" id="board">
+        <div class="post-content mx-auto">
+          <div class="markdown-body">
+            <h2>打造swift网络框架</h2>
+
+<blockquote>
+<p>准备工作</p>
+</blockquote>
+<ul>
+<li><h5>使用CocoaPods工具Pod需要使用的相关框架</h5></li>
+</ul>
+<p>具体的pod用法在这里就不做详解了，如有不懂可以查阅 <a target="_blank" rel="noopener" href="https://www.jianshu.com/p/b656c3c59af5">CocoaPods使用</a></p>
+<pre><code>    pod &#39;Alamofire&#39; 
+    pod &#39;Moya/RxSwift&#39;
+    pod &#39;HandyJSON&#39;, &#39;~&gt; 5.0.0-beta.1&#39;
+</code></pre>
+<blockquote>
+<p>创建文件</p>
+</blockquote>
+<ul>
+<li><h5>APIManager</h5>
+
+<pre><code>  //
+  //  APIManager.swift
+  //  SwiftNetWorkHelper
+  //
+  //  Created by 罗德良 on 2019/4/10.
+  //  Copyright © 2019 swagTeam. All rights reserved.
+  //
+
+  import Foundation
+  import Moya
+
+  enum APIManager &#123;
+      case testApi
+      case testApiPara(para1:String,para2:String)
+      case testApiDict(Dict:[String:Any])
+      case getNbaInfo(getKey:String)
+  &#125;
+
+  extension APIManager:TargetType &#123;
+      var baseURL: URL &#123;
+          return URL.init(string: &quot;http://op.juhe.cn/onebox/basketball/&quot;)!
+      &#125;
+
+      var path: String &#123;
+          switch self &#123;
+          case .testApi:
+              return &quot;nba&quot;
+          case .testApiPara(let para1, let para2):
+              return &quot;nba&quot;
+          case .testApiDict:
+              return &quot;nba&quot;
+          case .getNbaInfo:
+              return &quot;nba&quot;
+          &#125;
+      &#125;
+
+      var method: Moya.Method &#123;
+          switch self &#123;
+          case .testApi:
+              return .get
+          default:
+              return .post
+          &#125;
+      &#125;
+
+      var sampleData: Data &#123;
+          return &quot;&quot;.data(using: String.Encoding.utf8)!
+      &#125;
+
+      var task: Task &#123;
+          switch self &#123;
+          case .testApi:
+              return .requestPlain
+          case let .testApiPara(para1, _):
+              return .requestParameters(parameters: [&quot;key&quot; : para1], encoding: URLEncoding.default)
+          case .testApiDict(let dict):
+              return .requestParameters(parameters: dict, encoding: JSONEncoding.default)
+          case .getNbaInfo(let getKey):
+              return .requestParameters(parameters: [&quot;key&quot; : getKey], encoding: URLEncoding.default)
+          &#125;
+      &#125;
+
+      var headers: [String : String]? &#123;
+          return [&quot;Content-Type&quot;:&quot;application/x-www-form-urlencoded&quot;]
+      &#125;
+  &#125;
+</code></pre>
+</li>
+<li><h5>RxHandyJSON</h5>
+
+<pre><code>  //
+  //  RxHandyJSON.swift
+  //  SwiftNetWorkHelper
+  //
+  //  Created by 罗德良 on 2019/4/10.
+  //  Copyright © 2019 swagTeam. All rights reserved.
+  //
+
+  import Foundation
+  import RxSwift
+  import HandyJSON
+  import Moya
+
+  enum DCUError : Swift.Error &#123;
+      case ParseJSONError
+      case RequestFailed
+      case NoResponse
+      case UnexpectedResult(resultCode: Int?,resultMsg:String?)
+  &#125;
+
+  enum RequestStatus: Int &#123;
+      case requestSuccess = 200
+      case requestError
+  &#125;
+
+  fileprivate let RESULT_CODE = &quot;code&quot;
+  fileprivate let RESULT_MSG = &quot;reason&quot;
+  fileprivate let RESULT_DATA = &quot;result&quot;
+
+  public extension Observable &#123;
+      func mapResponseToObject&lt;T: HandyJSON&gt;(type: T.Type) -&gt; Observable&lt;T&gt; &#123;
+          return map &#123; response in
+              guard let response = response as? Moya.Response
+                  else &#123;
+                      throw DCUError.NoResponse
+              &#125;
+              guard ((200...209) ~= response.statusCode) else &#123;
+                  throw DCUError.RequestFailed
+              &#125;
+
+              let jsonData = try response.mapJSON() as! [String : Any]
+              if let code = jsonData[RESULT_MSG] as? String &#123;
+                  if code == &quot;查询成功&quot; &#123;
+                      if let model = JSONDeserializer&lt;T&gt;.deserializeFrom(dict: jsonData)&#123;
+                          return model
+                      &#125;
+                  &#125;
+              &#125;
+  &#125;
+</code></pre>
+</li>
+<li><h5>TestModel</h5>
+
+<pre><code>  //
+  //  TestModel.swift
+  //  SwiftNetWorkHelper
+  //
+  //  Created by 罗德良 on 2019/4/10.
+  //  Copyright © 2019 swagTeam. All rights reserved.
+  //
+
+  import HandyJSON
+
+  struct TestModel: HandyJSON &#123;
+      var reason :String = &quot;&quot;
+      var result :String = &quot;&quot;
+  &#125;
+</code></pre>
+</li>
+</ul>
+<blockquote>
+<p>实现效果</p>
+</blockquote>
+<pre><code>let rxProvider = MoyaProvider&lt;APIManager&gt;()
+        rxProvider.rx.request(.getNbaInfo(getKey: &quot;537f7b3121a797c8d18f4c0523f3c124&quot;)).asObservable().mapResponseToObject(type: TestModel.self)
+            .subscribe &#123; (test) in
+                print(test)
+                let model = test.element
+                print(model?.reason ?? String.self)
+        &#125;
+        .disposed(by: disposeBag)
+</code></pre>
+<blockquote>
+<p>总结</p>
+</blockquote>
+<p><a target="_blank" rel="noopener" href="https://github.com/luodeCoding/SwiftNetWorkHelper">Demo链接</a></p>
+<ul>
+<li><h5>APIManager作为接口内容配置，通过接口地址以及接口数据的组建</h5></li>
+<li><h5>RxHandyJSON作为由于Moya对HandyJson没有扩展，自己实现的扩展，该文件可以根据后台接口定义做调整</h5></li>
+<li><h5>TestModel作为基础数据格式，该处可以创建一个BaseModel，根据后台返回数据进行调整，会有更好的扩展性</h5></li>
+</ul>
+<p>Roder, <a target="_blank" rel="noopener" href="https://luodecoding.github.io/">我的博客</a> </p>
+
+            <hr>
+          </div>
+          <br>
+          <div>
+            
+            <p>
+              <i class="iconfont icon-tag"></i>
+              
+            </p>
+            
+              <p class="note note-warning">本博客所有文章除特别声明外，均采用 <a target="_blank" href="https://zh.wikipedia.org/wiki/Wikipedia:CC_BY-SA_3.0%E5%8D%8F%E8%AE%AE%E6%96%87%E6%9C%AC" rel="nofollow noopener noopener">CC BY-SA 3.0协议</a> 。转载请注明出处！</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-none d-lg-block col-lg-2 toc-container">
+      
+  <div id="toc">
+    <p class="h4"><i class="far fa-list-alt"></i>&nbsp;目录</p>
+    <div id="tocbot"></div>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- custom -->
+
+
+<!-- Comments -->
+<div class="col-lg-7 mx-auto nopadding-md">
+  <div class="container comments mx-auto" id="comments">
+    
+  </div>
+</div>
+
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+  
+    <script src="/lib/tocbot/tocbot.min.js" ></script>
+  
+  <script src="/js/post.js" ></script>
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "RxSwift、Alamofire、Moya和HandyJson的结合使用&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

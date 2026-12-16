@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 100vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+          </div>
+
+          
+            <div class="scroll-down-bar">
+              <i class="fa fa-angle-down scroll-down-arrow"></i>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-md">
+        <div class="py-5 z-depth-3" id="board">
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/08/08/iOS%E8%BF%AD%E4%BB%A3%E5%BC%80%E5%8F%91SOP-AI%E5%85%A8%E6%B5%81%E7%A8%8B%E4%BB%8B%E5%85%A5/">
+        <p class="h4 index-header">公司级iOS项目迭代开发SOP：AI全流程介入的实战经验（已开源）</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">在多个商业外包 iOS 项目里摸爬滚打了几年，我发现公司级项目最消耗人的不是技术难度，而是流程损耗：需求理解偏差导致返工、多人&#x2F;人机混编导致规范漂移、测试流于形式、踩过的坑换个项目接着踩。
+这几年我把迭代流程逐步标准化，再让 AI 介入每个环节，沉淀成了一套完整的 SOP。最近把它脱敏整理后开源了：
+
+GitHub：github.com&#x2F;luodeCoding&#x2F;ios-ai-dev-sop ⭐
+
+先说结论：这套 SOP 的核心不是”流程文档”，而是把流程切成标准阶段、每个阶段配好模板和质量门禁，再让 AI 承担每个环节里可自动化的部分——把”人盯流程”变成”流程盯人”。
+
+📌 五阶段迭代主流程1需求输入 → 架构师分析 → 开发实现 → UI 测试 → 逻辑测试 → 交付
+
+每个阶段都有明确的产出物模板，挑几个最关键的：
+架构师分析：最重要的防返工闸门收到需求后三件事，顺序不可颠倒：
+
+需求理解确认 — 必须先读产品文档再动手！产品文档包含业务规则（权限要求、用户类型限制），跳过这步返工率极高
+技术方案 — 中&#x2F;大功能必须写清：改动范围、新增&</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-08-08&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
+          
+            <a href="/tags/SOP">SOP</a>&nbsp;
+          
+            <a href="/tags/iOS">iOS</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/08/06/AI%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87%E8%B8%A9%E5%9D%91%E5%AE%9E%E5%BD%95/">
+        <p class="h4 index-header">用AI写毕业论文的完整踩坑实录：查重、AIGC检测、28条实战经验已开源</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">最近完整走完了一次”AI 辅助毕业论文”的全流程——从选题到初稿提交，中间踩了无数坑。把这些经验提炼成了一套方法论 + 3 个可直接运行的检测脚本，全部开源了：
+
+GitHub：github.com&#x2F;luodeCoding&#x2F;ai-thesis-writing ⭐
+
+先说结论：用 AI 写论文，最大的风险不是”写不出来”，而是写出来之后过不了查重、过不了 AIGC 检测、前后章节数据互相打架。
+
+📌 五个最致命的坑坑1：第2章（相关技术）是查重重灾区AI 生成的技术介绍——“XX是一种基于YY的技术范式”——网上到处都是雷同表述。我的解法：调整写作顺序，先写系统实现（代码现成，查重天然低），最后写技术章节。等你把系统都做完了，这些技术已经消化了，能用自己的话重写。
+推荐顺序：
+12345678第5章 系统实现 ← 第一个写（最安全）第4章 系统设计第1章 绪论第3章 需求分析第6章 系统测试（跑真实系统）第7章 总结与展望第2章 相关技术 ← 最后写（风险最高）摘要 + 关键词
+
+坑2：论文自己跟自己重复绪论”研究内容”和各章开头天然重复 60-75%，绪论和结论重</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-08-06&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/AI">AI</a>&nbsp;
+          
+            <a href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>&nbsp;
+          
+            <a href="/tags/%E6%AF%95%E4%B8%9A%E8%AE%BA%E6%96%87">毕业论文</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2026/08/05/iOS26%E9%80%82%E9%85%8D%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97/">
+        <p class="h4 index-header">iOS 26/27 适配完全指南：自动化扫描 + 零遗漏总账 + 踩坑实录</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">🚀 iOS 26&#x2F;27 适配完全指南：自动化扫描 + 零遗漏总账 + 踩坑实录
+TL;DR：4 月 28 日 App Store 强制 iOS 26 SDK，9 月 Xcode 27 强制 Liquid Glass，明年 4 月强制 iOS 27 SDK（未迁 UIScene 直接无法启动）。本文分享一套开源适配方案：Python 扫描脚本（50+ 规则）+ 50 项覆盖总账（AI 适配零遗漏）、Swift&#x2F;OC 双语言模板、可一键安装到 Claude Code&#x2F;Qoder 的 AI 技能，承诺只改 iOS 26&#x2F;27 相关代码、不冲击主项目。GitHub 已开源，可直接用于生产。
+
+
+📌 为什么写这篇文章上周团队收到苹果邮件：4 月 28 日之后，所有新提交和更新必须使用 iOS 26 SDK 构建。deadline 就在眼前，但网上资料分散，缺乏系统性方案。
+于是我们做了两轮深度 QA 排查，整理出了这套开源适配框架。本文把项目背景、扫描工具实现、以及排查过程中发现的坑一次性讲清楚。
+
+GitHub：github.com&#x2F;luo</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2026-08-05&nbsp;&nbsp;
+        
+        
+          <i class="iconfont icon-inbox"></i>
+          
+            <a href="/categories/iOS%E5%BC%80%E5%8F%91">iOS开发</a>&nbsp;
+          &nbsp;
+        
+        
+          <i class="iconfont icon-tag"></i>
+          
+            <a href="/tags/iOS">iOS</a>&nbsp;
+          
+            <a href="/tags/iOS26">iOS26</a>&nbsp;
+          
+            <a href="/tags/Liquid%20Glass">Liquid Glass</a>&nbsp;
+          
+            <a href="/tags/Xcode">Xcode</a>&nbsp;
+          
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2022/02/11/RoForm%E8%87%AA%E5%AE%9A%E4%B9%89%E8%A1%A8%E5%8D%95/">
+        <p class="h4 index-header">RoForm自定义表单</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">RoForm自定义表单自定义表单工具，简单配置，实现清晰，快速创建表单
+效果
+
+
+
+如何导入
+
+
+项目中导入NEFormTableView，UIHelper，Vender等文件夹；
+pod中有依赖1234567891011pod &#x27;Masonry&#x27;, &#x27;~&gt; 1.1.0&#x27;pod &#x27;BRPickerView&#x27;, &#x27;~&gt; 2.7.6&#x27;pod &#x27;HCSStarRatingView&#x27;, &#x27;~&gt; 1.5&#x27;pod &#x27;QMUIKit&#x27;, &#x27;~&gt; 4.4.0&#x27;pod &#x27;ReactiveObjC&#x27;, &#x27;~&gt; 3.1.0&#x27;pod &#x27;SDWebImage&#x27;, &#x27;~&gt; 5.0&#x27;
+
+库中包含了图片选择所以需要相册相机权限Privacy - Photo Library Usage Description 授权通过相册，选择头像或身份证照片
+P</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2022-02-11&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/06/04/CoreData-HandyJSON-AlecrimCoreData%E5%AE%9E%E7%8E%B0%E9%A1%B9%E7%9B%AE%E7%BC%93%E5%AD%98/">
+        <p class="h4 index-header">CoreData+HandyJSON+AlecrimCoreData实现项目缓存</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">iOS封装CoreData+HandyJson实现本地缓存
+
+
+准备工作
+
+
+选中Tagets->BuildPhases->LinkBinaryWithLibraries 添加CoreData.framework
+
+使用CocoaPods工具Pod需要使用的相关框架
+
+  pod &#39;AlecrimCoreData&#39;
+  pod &#39;HandyJSON&#39;, &#39;~&gt; 5.0.1&#39;
+
+
+
+
+CoreData基本使用查看上篇博客《CoreData数据持久化》
+
+链接如下：CoreData数据持久化
+
+配置 PersistentContainer
+
+
+创建PersistentContainer+App.swift
+
+代码如下
+ import Foundation
+ import AlecrimCoreData
+ 
+ extension PersistentContainer &#123;
+     public convenience init(name: String? = nil, bundle: Bundle? = nil) &#123;</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-06-04&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/06/03/%E4%BD%BF%E7%94%A8CoreData%E5%81%9A%E9%A1%B9%E7%9B%AE%E6%95%B0%E6%8D%AE%E6%8C%81%E4%B9%85%E5%8C%96/">
+        <p class="h4 index-header">使用CoreData做项目数据持久化</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">CoreData数据持久化
+
+
+概念
+
+CoreData是Apple官方为iOS提供的一个数据持久化方案，其本质是一个通过封装底层数据操作，让程序员以面向对象的方式存储和管理数据的ORM框架（Object-Relational Mapping：对象-关系映射，简称ORM）。虽然底层支持SQLite、二进制数据、xml等多种文件存储，但是主要还是用来操作SQLite数据库。
+
+
+NSManagedObjectContext 是托管对象上下文，数据库的大多数操作是在这个类操作
+NSManagedObjectModel 是托管对象模型，其中一个托管对象模型关联到一个模型文件，里面存储着数据库的数据结构。
+NSPersistentStoreCoordinator 是持久化存储协调器，主要负责协调上下文玉存储的区域的关系。
+NSManagedObject 是托管对象类，其中CoreData里面的托管对象都会继承此类。
+
+
+创建相关文件
+
+两种方式
+
+
+如果创建项目的时候就勾选了UseCoreData也就会自动生成一个.xcdatamodeld后缀的文件
+
+
+
+如果已有项目中就需要手动去创建一个T</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-06-03&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/01/16/Flutter%E5%AD%A6%E4%B9%A0-%E7%AC%AC%E5%9B%9B%E9%98%B6%E6%AE%B5/">
+        <p class="h4 index-header">Flutter学习-第四阶段</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">
+ListView 列表
+
+一个线性布局的widgets列表
+</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-01-16&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/01/15/Flutter%E5%AD%A6%E4%B9%A0-%E7%AC%AC%E4%B8%89%E9%98%B6%E6%AE%B5/">
+        <p class="h4 index-header">Flutter学习-第三阶段</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">基础控件
+
+
+Widget
+
+
+介绍
+
+
+Widget实际上就是Element的配置数据，Widget树实际上是一个配置树，而真正的UI渲染树是由Element构成；不过，由于Element是通过Widget生成的，所以它们之间有对应关系，在大多数场景，我们可以宽泛地认为Widget树就是指UI控件树或UI渲染树。
+一个Widget对象可以对应多个Element对象。这很好理解，根据同	一份配置（Widget），可以创建多个实例（Element）。
+
+
+StatelessWidget
+
+StatefulWidget
+
+State
+
+widget  
+context
+
+
+回调函数
+
+initState：初始状态
+didChangeDependencies()：当State对象的依赖发送变化时被调用
+build()：主要用于构建Wiget子树
+reassemble()：此回调是专门为了开发调试而提供的，在热重载(hot reload)时会被调用，此回调在Release模式下永远不会被调用。
+didUpdateWidget()：判断是否要刷新，回调这个方法
+deactivate()：当Sta</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-01-15&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/01/14/Flutter%E5%AD%A6%E4%B9%A0-%E7%AC%AC%E4%BA%8C%E9%98%B6%E6%AE%B5/">
+        <p class="h4 index-header">Flutter学习-第二阶段</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">应用
+
+
+路由管理
+
+路由就是页面（page），在iOS中主要是指（ViewController）,路由 管理就是管理页面之间如何跳转，导航管理在Android还是iOS中，都是维护一个路由栈，push（打开新页面）和pop（关闭页面）页面；
+Navigator.push( context,
+           MaterialPageRoute(builder: (context) &#123;
+              return NewRoute();
+           &#125;));
+
+
+Navigator 路由管理的组件，通过一个栈来管理活动路由集合；
+
+MaterialPageRoute 继承自PageRoute类，表示占有整个屏幕空间的一个模态路由页面，它还定义了路由构建及切换时过渡动画的相关接口及属性。MaterialPageRoute 是Material组件库提供的组件，它可以针对不同平台，实现与平台页面切换动画风格一致的路由切换动画；
+MaterialPageRoute({WidgetBuilder builder,RouteSettings sett</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-01-14&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4 mx-auto">
+    
+    
+    <div class="col-12 col-md-8 m-auto">
+      <a href="/2020/01/10/Flutter%E5%AD%A6%E4%B9%A0-%E7%AC%AC%E4%B8%80%E9%98%B6%E6%AE%B5/">
+        <p class="h4 index-header">Flutter学习-第一阶段</p>
+        
+        
+          
+        
+        <div class="index-excerpt" >
+          <div class="index-text mb-1">Flutter第一阶段
+环境配置 注意事项
+
+1.官方文档中当你把flutter下载到电脑之后，要想全局命令运行flutter，需要配置环境变量 
+
+export PATH=$PATH:/Users/roder/Desktop/flutter/bin
+
+这里注意 ：$PATH:后面的是你下载的flutter里面的bin的路径，可以通过找到bin这个文件夹拖到终端命令里面就会自动显示该路径。
+
+2.打开终端执行
+
+open ~/.bash_profile
+
+弹出一个编辑框后，把第一步的路径复制进去，保存。
+
+3.再在终端执行
+
+source .bash_profile
+
+基本上到这一步都是可以了，但是如果你的终端命令配置的是zshrc ，那么就需要，继续看下面
+
+4.在终端执行
+    
+open .zshrc
+
+5.弹出编辑框后，再把第一步的路径粘贴进去，换行，把第3步的命令粘贴进去，保存，再执行
+    
+source .zshrc
+
+最后验证在终端执行
+
+flutter doctor
+
+</div>
+        </div>
+      </a>
+
+      <div>
+        
+          <i class="iconfont icon-riqi2"></i>&nbsp;2020-01-10&nbsp;&nbsp;
+        
+        
+        
+      </div>
+    </div>
+  </div>
+
+
+
+  <nav aria-label="index posts navigation">
+    <ul class="pagination pg-blue justify-content-center mt-5">
+      
+        <li class="page-item">
+          <a class="page-link" href="/page/2/#board">上一页</a>
+        </li>
+      
+      
+        <li class="page-item">
+          <a class="page-link" href="/page/4/#board">下一页</a>
+        </li>
+      
+    </ul>
+  </nav>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "More Than a Coder&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

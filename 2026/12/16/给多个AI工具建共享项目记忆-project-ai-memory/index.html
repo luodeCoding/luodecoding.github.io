@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>项目记忆只有一份：给多个 AI 工具建共享记忆仓 project-ai-memory ~ Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+              <br>
+              <p class="mt-3">星期三, 十二月 16日 2026, 11:36 中午</p>
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-md">
+      <div class="py-5 z-depth-3" id="board">
+        <div class="post-content mx-auto">
+          <div class="markdown-body">
+            <blockquote>
+<p>一篇关于「给多个 AI 工具建一份共享的项目记忆仓」的实践记录。从「换个工具记忆就断」的问题出发，讲清 <code>.ai-memory/</code> 的书本式结构、单一真源加软链桥接、<code>.git/info/exclude</code> 本机隔离三个机制，以及拿 8 个现役项目实测后得出的结论：取它的结构与规则，别直接跑它的脚本。</p>
+</blockquote>
+<h2 id="一、问题：换个工具，记忆就断了"><a href="#一、问题：换个工具，记忆就断了" class="headerlink" title="一、问题：换个工具，记忆就断了"></a>一、问题：换个工具，记忆就断了</h2><p>我现在同时用好几个 AI 编程工具：Claude Code、Qoder、Cursor、Antigravity（Gemini）、Hermes 下的子 Agent，还有一堆临时接进来的执行者。每个工具都有自己的”项目记忆”位置——Qoder 下面一个目录、Claude Code 下面 <code>.claude/</code>、Cursor 靠 rules 文件、Antigravity 认 <code>GEMINI.md</code>。</p>
+<p>用了两个月，问题很具体：</p>
+<ul>
+<li><strong>记忆跟着工具走，不跟项目走</strong>。我在 Qoder 里聊清楚的实现约定，换到 Claude Code 要重说一遍；明天换 Cursor 再重说一遍。</li>
+<li><strong>同一份东西抄五遍</strong>。每个工具各存一份，很快就五份内容不一样，没有哪份是准的。</li>
+<li><strong>想往团队仓库里放点「我自己的 AI 笔记」，又怕脏了别人的工作区</strong>。改 <code>.gitignore</code> 会影响团队；直接提交又会把个人笔记混进业务提交里。</li>
+<li><strong>资料按文件类型平铺</strong>：需求在一个文件、计划在另一个文件、截图散在桌面、某次排查的结论埋在聊天记录里。一个功能做完，回头找它的来龙去脉要翻四五个地方。</li>
+</ul>
+<p>所以动手前先定了一条：<strong>项目记忆只有一个真源，放在项目自己目录里，所有 AI 工具都指向它，不做副本。</strong></p>
+<hr>
+<h2 id="二、设计：把项目记忆做成一本书"><a href="#二、设计：把项目记忆做成一本书" class="headerlink" title="二、设计：把项目记忆做成一本书"></a>二、设计：把项目记忆做成一本书</h2><p>真源目录叫 <code>.ai-memory/</code>。整体结构用「书」来类比——不是装饰，是分区规则：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>类比</th>
+<th>目录&#x2F;文件</th>
+<th>放什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>控制层</td>
+<td>书的封面与目录</td>
+<td>根目录只留 4 个文件：<code>MEMORY.md</code>（热索引）、<code>README.md</code>（规则）、<code>BRIDGES.md</code>（桥接登记）、<code>bridges.sh</code>（软链脚本）</td>
+<td>入口和规则，<strong>不放业务内容</strong></td>
+</tr>
+<tr>
+<td>正文</td>
+<td>一章一个功能</td>
+<td><code>iterations/&lt;feature&gt;/</code></td>
+<td>一个功能或工程专项的全部资料：<code>plan/</code>、<code>requirements/</code>、<code>ui/</code>、<code>notes/</code>、<code>smoke/</code>、<code>devlog/</code>、<code>evidence/</code></td>
+</tr>
+<tr>
+<td>附录一</td>
+<td>跨章的资料</td>
+<td><code>research/</code></td>
+<td>不归属单一迭代的调研、全项目存疑；<code>archive/</code> 放确实归不了章的历史日志</td>
+</tr>
+<tr>
+<td>附录二</td>
+<td>工具箱</td>
+<td><code>tools/</code></td>
+<td>项目自研脚本、唯一验证路径手册、常用命令</td>
+</tr>
+<tr>
+<td>规则层</td>
+<td>前言里的约定</td>
+<td><code>memory/</code></td>
+<td>跨迭代复用的项目事实（<code>project/</code>）、协作偏好（<code>feedback/</code>）、资料指针（<code>reference/</code>）、规范（<code>standards/</code>）</td>
+</tr>
+</tbody></table>
+<p>整个设计只有一条总规则：</p>
+<blockquote>
+<p><strong>迭代内 &#x3D; 事实全集；迭代外 &#x3D; 只放确实跨迭代的资产。</strong></p>
+</blockquote>
+<p>意思是：一个功能做完，它的计划、需求原文、UI 参数、踩坑结论、每日日志、截图证据全在它那一章里，不往顶层散。只有「换哪个功能都成立」的东西才进顶层附录或规则层。</p>
+<p><code>MEMORY.md</code> 是热索引：只放构建验证命令、各章状态表、跨迭代条目的一行摘要（控制在 150 字以内）。AI 每次开工先读它，需要细节再按索引下钻到具体章节。这样新会话不用重新摸索「这个项目怎么编译、现在做到哪了」。</p>
+<hr>
+<h2 id="三、三个关键机制"><a href="#三、三个关键机制" class="headerlink" title="三、三个关键机制"></a>三、三个关键机制</h2><h3 id="1-单一真源-软链桥接，不复制"><a href="#1-单一真源-软链桥接，不复制" class="headerlink" title="1. 单一真源 + 软链桥接，不复制"></a>1. 单一真源 + 软链桥接，不复制</h3><p>真源只有 <code>&lt;项目&gt;/.ai-memory/</code> 一份。各工具的私有记忆目录用软链指过来：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">.claude/memory                      -&gt; ../.ai-memory</span><br><span class="line">~/.qoder/projects/&lt;slug&gt;/memory     -&gt; &lt;项目&gt;/.ai-memory</span><br></pre></td></tr></table></figure>
+
+<p>再加根目录的极简只读指针（只写一句「先读 <code>.ai-memory/MEMORY.md</code>，新结论写回 <code>.ai-memory/</code>」）：</p>
+<ul>
+<li><code>GEMINI.md</code>（Antigravity）</li>
+<li><code>CLAUDE.md</code>（Claude Code）</li>
+<li><code>.cursor/rules/ai-memory.mdc</code>（Cursor，<code>alwaysApply: true</code>）</li>
+<li><code>AGENTS.local.md</code>（其他认 AGENTS 的工具）</li>
+</ul>
+<p>软链是幂等的：已经指对了就跳过；目标位置已有实体目录，先改名成 <code>.bak-&lt;时间戳&gt;</code> 再建软链，不直接删。</p>
+<h3 id="2-本机隔离：-git-info-exclude，不动团队的-gitignore"><a href="#2-本机隔离：-git-info-exclude，不动团队的-gitignore" class="headerlink" title="2. 本机隔离：.git/info/exclude，不动团队的 .gitignore"></a>2. 本机隔离：<code>.git/info/exclude</code>，不动团队的 <code>.gitignore</code></h3><p><code>.ai-memory/</code>、软链和各指针文件都写进 <code>.git/info/exclude</code> 的幂等块（带起止 marker）。这是<strong>只对本机生效</strong>的忽略规则，不会进入提交，团队其他人和 CI 完全看不到。<code>git status</code> 干净，不会误提交个人笔记。</p>
+<p><strong>实测</strong>：在个人 Python 项目（有 git 仓库）上手工写出了 <code>.ai-memory/</code> 并追加了带 marker 的忽略块，验证结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">$ git check-ignore -v .ai-memory/MEMORY.md</span><br><span class="line">.git/info/exclude:11:.ai-memory/	.ai-memory/MEMORY.md</span><br><span class="line">$ git status --short</span><br><span class="line">（不出现 .ai-memory/）</span><br><span class="line">$ git ls-files .ai-memory | wc -l</span><br><span class="line">0</span><br></pre></td></tr></table></figure>
+
+<p>团队 <code>.gitignore</code> 零改动（<code>git diff --stat -- .gitignore</code> 为空）。前提是项目确实有 git——无 git 的项目这一步直接跳过（见第六节坑 2）。</p>
+<p>额外一层保护：写入 <code>CLAUDE.md</code> &#x2F; <code>GEMINI.md</code> 这类指针前，先 <code>git ls-files</code> 查它是否已被团队追踪——已追踪就跳过并提示，不覆盖团队文件。</p>
+<h3 id="3-原文只读、派生分离、标出处"><a href="#3-原文只读、派生分离、标出处" class="headerlink" title="3. 原文只读、派生分离、标出处"></a>3. 原文只读、派生分离、标出处</h3><p>需求相关的文件分两类：</p>
+<ul>
+<li><code>source.md</code> &#x2F; <code>verbatim.md</code>：需求原文、原型逐字，<strong>只读不改</strong></li>
+<li><code>matrix.md</code> &#x2F; <code>open.md</code>：需求与代码的对照、差异、未决项，逐条标出处</li>
+</ul>
+<p>来源真值优先级写死在规则里：<strong>原型逐字 &gt; 需求方原话 &gt; 既有代码 &gt; AI 推断</strong>。AI 推断必须显式标注。这一条是为了防止 AI 改着改着把自己的理解当成需求原文。</p>
+<hr>
+<h2 id="四、两个脚本：初始化与挂载"><a href="#四、两个脚本：初始化与挂载" class="headerlink" title="四、两个脚本：初始化与挂载"></a>四、两个脚本：初始化与挂载</h2><h3 id="init-ai-memory-sh：在任意项目落地整套骨架"><a href="#init-ai-memory-sh：在任意项目落地整套骨架" class="headerlink" title="init-ai-memory.sh：在任意项目落地整套骨架"></a><code>init-ai-memory.sh</code>：在任意项目落地整套骨架</h3><p>幂等，已存在的文件不覆盖；支持 <code>--dry-run</code> 和 <code>--name</code>。实跑一次会写：</p>
+<table>
+<thead>
+<tr>
+<th>写入物</th>
+<th>数量&#x2F;位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目录骨架</td>
+<td>8 个：<code>iterations/</code>、<code>research/archive/</code>、<code>tools/&#123;scripts,manuals&#125;/</code>、<code>memory/&#123;project,feedback,reference,standards&#125;/</code></td>
+</tr>
+<tr>
+<td>根控制文件</td>
+<td>4 个：<code>MEMORY.md</code>、<code>README.md</code>、<code>BRIDGES.md</code>、<code>bridges.sh</code></td>
+</tr>
+<tr>
+<td>索引文件</td>
+<td>5 个 <code>INDEX.md</code></td>
+</tr>
+<tr>
+<td>工具指针</td>
+<td>4 个：<code>GEMINI.md</code>、<code>CLAUDE.md</code>、<code>AGENTS.local.md</code>、<code>.cursor/rules/ai-memory.mdc</code>（已 tracked 则跳过）</td>
+</tr>
+<tr>
+<td>本机忽略块</td>
+<td><code>.git/info/exclude</code> 里带 marker 的一段</td>
+</tr>
+<tr>
+<td>软链桥接</td>
+<td><code>.claude/memory</code>、Qoder 记忆目录</td>
+</tr>
+</tbody></table>
+<h3 id="install-sh：把-skill-本体软链挂载到各-AI-工具"><a href="#install-sh：把-skill-本体软链挂载到各-AI-工具" class="headerlink" title="install.sh：把 skill 本体软链挂载到各 AI 工具"></a><code>install.sh</code>：把 skill 本体软链挂载到各 AI 工具</h3><p>这个 skill 本身也是一个 Agent Skill：工具加载 <code>SKILL.md</code> 后，你说一句「初始化 ai-memory」，AI 自己就会跑脚本、填索引、按规则写。</p>
+<p>挂载脚本的设计改过一轮：最初写死了一张工具清单，后来发现每换一个工具就得改脚本，而且有的工具根本不用这个布局。最后改成<strong>通用发现</strong>——扫描 <code>$HOME/.*/skills</code> 和 <code>$HOME/.config/*/skills</code>，谁符合布局就挂谁；非常规布局用 <code>--to &lt;skills_root&gt;</code> 显式指定；目录不存在就跳过不创建。本体永远只有一份，各工具目录里只有软链。</p>
+<hr>
+<h2 id="五、实测：拿-8-个现役项目过了一遍，结论是「部分能」"><a href="#五、实测：拿-8-个现役项目过了一遍，结论是「部分能」" class="headerlink" title="五、实测：拿 8 个现役项目过了一遍，结论是「部分能」"></a>五、实测：拿 8 个现役项目过了一遍，结论是「部分能」</h2><p>东西做出来不等于该往上装。我把手上 8 个项目逐个盘了一遍——看每个项目<strong>已有的记忆机制</strong>、和 <code>.ai-memory/</code> 的<strong>重叠&#x2F;冲突</strong>，以及项目的 git 现状：</p>
+<table>
+<thead>
+<tr>
+<th>项目类型</th>
+<th>已有机制</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识库项目（md 真源 + SQLite 索引）</td>
+<td><code>.devkb</code> 契约驱动的索引，只认约定 glob 声明的文件</td>
+<td><strong>不适用</strong>：<code>.ai-memory/</code> 不在契约里就永远不会被索引，等于造了第二个「DevKB 看不见的真源」</td>
+</tr>
+<tr>
+<td>系统管理仓（三张权威表 + 多份文档 + 卡制）</td>
+<td>无 git</td>
+<td><strong>不适用</strong>：<code>research/</code>、<code>memory/project/</code> 与现有文档库撞车，且无 git 让本机隔离机制空转</td>
+</tr>
+<tr>
+<td>社区 App 项目（iOS，成熟）</td>
+<td><code>AGENTS.md</code> + 通信板 + 术语表，全部已 tracked；Qoder 原生 memory 5 个文件；<code>00~08</code> 编号目录</td>
+<td><strong>不适用</strong>：三套启动口径打架，<code>iterations/</code> 撞 <code>00~08</code>，软链还会把 Qoder 原生记忆挪成备份</td>
+</tr>
+<tr>
+<td>车厂项目（团队仓 + 外接盘）</td>
+<td>8 份契约文档，CLAUDE.md 已 tracked</td>
+<td><strong>不适用</strong>：<code>.git/info/exclude</code> 只在本机生效，队友看不见，「唯一真源」藏在只有自己可见的角落</td>
+</tr>
+<tr>
+<td>另一个社区 App 项目（已停摆 6 周）</td>
+<td>机制薄</td>
+<td><strong>不适用</strong>：边际收益接近 0</td>
+</tr>
+<tr>
+<td>机器人项目（试点）</td>
+<td>AGENTS.md + 通信板 + 30 多张平铺任务卡 + <code>00~08</code> 目录，无 git</td>
+<td><strong>改造后可用</strong>：缺「章内聚」和「原文&#x2F;派生分离」，正是这套东西能补的空白</td>
+</tr>
+<tr>
+<td>飞书工具仓</td>
+<td>一份四段式踩坑手册</td>
+<td><strong>改造后可用但收益低</strong>：手册和记忆条目模板同构，迁移只是换格式</td>
+</tr>
+<tr>
+<td>harness 工具仓</td>
+<td>5 件工具 + 规范文档</td>
+<td><strong>不适用</strong>：没有迭代记忆诉求</td>
+</tr>
+</tbody></table>
+<p>8 个项目里，不适用 5 个、改造后可用 2 个、勉强可用 1 个。结论是：<strong>取它的结构与规则，不要直接跑它的脚本。</strong></p>
+<p>然后在机器人项目上做了最小试点：<strong>手工</strong>落了 9 个文件（热索引、规则本地化版、章入口、一条迭代笔记、两条协作偏好），不跑 <code>init-ai-memory.sh</code>、不跑 <code>bridges.sh</code>、不建任何软链、不写 <code>CLAUDE.md</code> 之类新指针（项目已有 <code>AGENTS.md</code> 当权威）。</p>
+<p>试点里刻意不做的四项，每项都有实测理由：</p>
+<ul>
+<li>不建 Qoder 软链：<code>~/.qoder/projects/</code> 下 21 条目录，没有这个项目的目录（原因见下节第一个坑）</li>
+<li>不建 <code>.claude/memory</code> 软链：项目没有 <code>.claude/</code>，而且无 git 的项目软链没有隔离收益</li>
+<li>不写四个根指针：<code>AGENTS.md</code> 已经是启动权威，再立一份就是第二口径</li>
+<li>不写 <code>.git/info/exclude</code>：项目没有 git</li>
+</ul>
+<p>试点验收：9 个文件齐备，<code>find .ai-memory -type l</code> 为空（确认零软链），根目录没有多出 <code>CLAUDE.md</code> &#x2F; <code>GEMINI.md</code> &#x2F; <code>.cursor</code> &#x2F; <code>.claude</code>，原有的 <code>00~08</code> 目录和 30 多张任务卡零改动。</p>
+<p><strong>第二次试点（有 git 的个人 Python 项目）</strong>：同一个做法搬到一个有 git 仓库的项目，只手工建 <code>.ai-memory/MEMORY.md</code> 和 <code>README.md</code>，并追加 <code>.git/info/exclude</code> 忽略块。这一步验证了本机隔离：<code>git check-ignore</code> 命中 <code>.git/info/exclude:11:.ai-memory/</code>，<code>git status</code> 不显示 <code>.ai-memory/</code>，<code>git ls-files .ai-memory</code> 为 0，团队 <code>.gitignore</code> 零改动。记忆仓只在本机存在，不入库、不推远端。</p>
+<hr>
+<h2 id="六、踩过的坑"><a href="#六、踩过的坑" class="headerlink" title="六、踩过的坑"></a>六、踩过的坑</h2><p><strong>1. Qoder 项目目录的 slug 算法和假设不一致。</strong> 脚本用 <code>sed &#39;s#/#-#g&#39;</code> 把路径的 <code>/</code> 换成 <code>-</code> 来算 Qoder 的目录名。实测对照：普通路径吻合，但项目目录名里有下划线时，Qoder 实际把 <code>_</code> 也转成了 <code>-</code>（<code>demo_product</code> 算出来是 <code>...demo_product</code>，实机是 <code>...demo-product</code>）；路径带中文时，实机目录变成一串 <code>-</code>。结果：软链要么指向一个不存在的孤儿目录，要么根本对不上号。<strong>结论</strong>：建桥接前先列一遍实机目录核对，对不上就不建。</p>
+<p><strong>2. 无 git 的项目，本机隔离机制是空转的。</strong> <code>.git/info/exclude</code> 存在的意义是防污染和防误提交；项目没有 git，这一步什么都不做，同时「记忆仓」也就没有任何版本历史。这套方案的核心卖点只对有 git 的项目成立。</p>
+<p><strong>3. 团队已 tracked 的根文件，脚本会跳过。</strong> 这是有意的保护，但副作用是：成熟项目里 <code>CLAUDE.md</code> &#x2F; <code>AGENTS.md</code> 往往早就被追踪了，指针写不进去，等于少了一半桥接。对这类项目，要么不装，要么把指针合并进现有文件——那是另一件事，脚本不代劳。</p>
+<p><strong>4. 软链桥接会动到工具的原生记忆。</strong> <code>bridges.sh</code> 发现目标位置已有实体目录时，会把它改名成 <code>.bak-&lt;时间戳&gt;</code> 再建软链。对有原生记忆的工具（比如 Qoder 里已经积累了几个文件），这是破坏性的动作。<strong>结论</strong>：先看目标目录里有没有东西，有就先人工确认。</p>
+<p><strong>5. 「唯一真源」放本地 exclude，和双机纪律天然冲突。</strong> 我的习惯是项目双机同步、开工先 pull。<code>.ai-memory/</code> 被本机隐藏、不进仓，换一台机器就没有了；想同步得另走一套机制。这是「零团队污染」的代价。</p>
+<p><strong>6. 写死工具清单的挂载脚本必然过期。</strong> 见上一节的改动：改成按目录布局自动发现之后，加工具不用改脚本了；但发现规则本身也是约定（<code>$HOME/.*/skills</code>），非常规布局还是得 <code>--to</code> 指定。</p>
+<hr>
+<h2 id="七、这套方案的好处"><a href="#七、这套方案的好处" class="headerlink" title="七、这套方案的好处"></a>七、这套方案的好处</h2><ol>
+<li><strong>多工具协作不再各记各的，项目上下文更集中。</strong> 项目记忆只有 <code>.ai-memory/</code> 一份真源，放在项目目录里；Qoder、Claude Code、Cursor、Antigravity、Hermes 子 Agent 通过软链或极简指针接入。换工具不用把上下文重讲一遍，也不用维护五份互相矛盾的副本，团队里任何人用任何工具读到的都是同一份项目约定。</li>
+<li><strong>迭代过程可沉淀、可追溯，进度随时可查。</strong> 一个功能一章：计划、需求原文、UI 参数、踩坑结论、日志、证据都在 <code>iterations/&lt;feature&gt;/</code> 里；<code>MEMORY.md</code> 是热索引（构建验证命令 + 章状态表 + 跨迭代条目一行摘要）。开发人员每次开工先读索引，就知道怎么跑、做到哪、上次结论是什么；对项目的把控从靠记忆和聊天记录，变成靠随时可查的资料。</li>
+<li><strong>原文与派生分离，少返工。</strong> 需求原文、原型逐字只读，AI 的对照分析和推断单独存放并标注；来源优先级写死（原型逐字 &gt; 需求方原话 &gt; 既有代码 &gt; AI 推断），防止 AI 把自己的理解当成需求原文。</li>
+<li><strong>不污染团队仓库。</strong> 本机隔离用 <code>.git/info/exclude</code>，不动团队 <code>.gitignore</code>，<code>git status</code> 干净，不会误提交，队友和 CI 零感知（前提：项目有 git）。</li>
+<li><strong>新会话、新工具上手快。</strong> 热索引每条摘要控制在 150 字以内，按需下钻到章节；新会话不用重新摸项目结构和历史决策，省上下文也省反复解释。</li>
+<li><strong>方法论可迁移，工具可替换。</strong> 目录骨架、索引和写入口径都是模板化的，跨项目可复制；单个项目手工落两三个文件就能起用。AI 工具会换、模型会升级，项目记忆始终在自己手里。</li>
+<li><strong>不抢主权威，边界清楚。</strong> 不接管 <code>AGENTS.md</code>、任务卡体系和既有 <code>docs/</code>，只负责「跨迭代提炼 + 章内入口」，避免造出第二真源。</li>
+</ol>
+<hr>
+<h2 id="八、优化方向（如实评估）"><a href="#八、优化方向（如实评估）" class="headerlink" title="八、优化方向（如实评估）"></a>八、优化方向（如实评估）</h2><p><strong>已经做到的</strong>：书本式分层、热索引、原文&#x2F;派生分离、来源真值优先级、单真源多工具桥接、本机隔离。</p>
+<p><strong>还没解决的</strong>：</p>
+<ul>
+<li>Qoder slug 的 <code>_</code> 与中文转义没处理；修法未验证前不建议自动化建 Qoder 软链</li>
+<li>没有校验脚本检查「索引与文件是否一致」「有没有断链」——目前靠 AI 按规则自觉</li>
+<li>与已有系统（DevKB 索引、成熟项目的 <code>AGENTS.md</code>）的对接没有方案，目前结论是「不装」</li>
+<li>双机同步 <code>.ai-memory/</code> 没有方案</li>
+</ul>
+<p><strong>给别人的使用建议</strong>：如果你的项目现在是「一堆平铺文档 + 没有章内聚 + 原文和 AI 分析混在一起」，值得照它的目录结构和写入口径改一遍；如果你的项目已经有权威的项目指令文件和文档体系，别装，收益为负。</p>
+<hr>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>这件的出发点和 DevKB 一样：AI 工具会换、额度会没、模型会升级，唯一不变的是<strong>项目自己的记忆得在项目自己手里</strong>。结构就是那一条规则加一张目录表，剩下的靠每次开工读索引、写完回写——没有神秘的东西，也没有一个工具是绕不开的。</p>
+<p>仓库已经公开：<a target="_blank" rel="noopener" href="https://github.com/luodeCoding/project-ai-memory">github.com&#x2F;luodeCoding&#x2F;project-ai-memory</a>。结构和规则都在里面，欢迎拍砖。</p>
+<p><em>（文中项目名称已做化名处理。代码与命令基于开源仓库 project-ai-memory 的公开实现。未包含任何私密配置。）</em></p>
+
+            <hr>
+          </div>
+          <br>
+          <div>
+            
+              <p>
+                <i class="iconfont icon-inbox"></i>
+                
+                  <a class="hover-with-bg" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>
+                  &nbsp;
+                
+              </p>
+            
+            <p>
+              <i class="iconfont icon-tag"></i>
+              
+                <a class="hover-with-bg" href="/tags/AI">AI</a>
+              
+                <a class="hover-with-bg" href="/tags/Agent">Agent</a>
+              
+                <a class="hover-with-bg" href="/tags/AI%E8%AE%B0%E5%BF%86">AI记忆</a>
+              
+                <a class="hover-with-bg" href="/tags/%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5">工程实践</a>
+              
+            </p>
+            
+              <p class="note note-warning">本博客所有文章除特别声明外，均采用 <a target="_blank" href="https://zh.wikipedia.org/wiki/Wikipedia:CC_BY-SA_3.0%E5%8D%8F%E8%AE%AE%E6%96%87%E6%9C%AC" rel="nofollow noopener noopener">CC BY-SA 3.0协议</a> 。转载请注明出处！</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-none d-lg-block col-lg-2 toc-container">
+      
+  <div id="toc">
+    <p class="h4"><i class="far fa-list-alt"></i>&nbsp;目录</p>
+    <div id="tocbot"></div>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- custom -->
+
+
+<!-- Comments -->
+<div class="col-lg-7 mx-auto nopadding-md">
+  <div class="container comments mx-auto" id="comments">
+    
+  </div>
+</div>
+
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+  
+    <script src="/lib/tocbot/tocbot.min.js" ></script>
+  
+  <script src="/js/post.js" ></script>
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "项目记忆只有一份：给多个 AI 工具建共享记忆仓 project-ai-memory&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

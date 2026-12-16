@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>一行 .env 让我的 RAG 重排器静默降级了一个多月 ~ Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+              <br>
+              <p class="mt-3">星期四, 十二月 3日 2026, 5:15 下午</p>
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-md">
+      <div class="py-5 z-depth-3" id="board">
+        <div class="post-content mx-auto">
+          <div class="markdown-body">
+            <blockquote>
+<p>一篇关于「配置声称的状态 ≠ 系统真实状态」的事故复盘。一行看似无害的离线开关，让 RAG 系统精度最高的那级检索静默关闭了两个多月，而测试全绿。本文讲两件事：事故怎么发生、怎么发现，以及修复路上踩到的两个依赖库行为坑。</p>
+</blockquote>
+<h2 id="事故现场：测试全绿，但重排器早就不在工作了"><a href="#事故现场：测试全绿，但重排器早就不在工作了" class="headerlink" title="事故现场：测试全绿，但重排器早就不在工作了"></a>事故现场：测试全绿，但重排器早就不在工作了</h2><p>我们的药店 Agent 系统里，检索是三级架构：向量检索 + BM25 + <strong>交叉编码器重排</strong>（<code>BAAI/bge-reranker-base</code>，~1.1GB）。重排是精度最高的那一级，也是最后那道关。</p>
+<p>7 月底的一次性能优化里，我们在 <code>.env</code> 写下了这行配置：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">HF_HUB_OFFLINE=1</span><br></pre></td></tr></table></figure>
+
+<p>注释写着：**”模型已缓存，跳过远程检查”**。</p>
+<p>问题在于——模型从来没进过缓存。</p>
+<p>9 月底做例行盘查时才发现：<code>~/.cache/huggingface/hub/</code> 目录下只有另一个无关模型，<code>bge-reranker-base</code> 压根不存在。也就是说，这两个多月里，每次服务启动，重排器尝试加载 → 失败 → 静默降级到关键词重合度打分。整个系统的精排能力一直是关着的。</p>
+<p>最让人后背发凉的是：<strong>测试全绿</strong>。因为降级路径不报错、不抛异常，关键词打分也能返回”看起来合理”的结果。没有 rerank_score 的生效校验，就没人知道少了一级检索。</p>
+<h2 id="怎么发现的"><a href="#怎么发现的" class="headerlink" title="怎么发现的"></a>怎么发现的</h2><p>三个证据，一条比一条实：</p>
+<ol>
+<li><strong>缓存目录缺失</strong>：<code>ls ~/.cache/huggingface/hub/</code>，没有 <code>models--BAAI--bge-reranker-base</code>；</li>
+<li><strong>直连超时</strong>：<code>huggingface.co</code> 直连实测 ConnectTimeout（10s），国内环境不挂代理根本拉不动；</li>
+<li><strong>恢复后的对照</strong>：模型真正落盘后，同一查询的重排分数：</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">QUERY_RESULT [(0.9996, &#x27;布洛芬与阿司匹林相互作用&#x27;),</span><br><span class="line">              (0.9996, &#x27;布洛芬详细信息&#x27;),</span><br><span class="line">              (0.9994, &#x27;阿司匹林详细信息&#x27;)]</span><br></pre></td></tr></table></figure>
+
+<p>精排恢复后，”药物相互作用”文档排到了第一位——这是关键词重合度打分排不出来的顺序。</p>
+<h2 id="修复：hf-mirror-预下载-离线加载验证"><a href="#修复：hf-mirror-预下载-离线加载验证" class="headerlink" title="修复：hf-mirror 预下载 + 离线加载验证"></a>修复：hf-mirror 预下载 + 离线加载验证</h2><p>下载走国内镜像一行命令的事：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">HF_ENDPOINT=https://hf-mirror.com python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">from sentence_transformers import CrossEncoder</span></span><br><span class="line"><span class="string">m = CrossEncoder(&#x27;BAAI/bge-reranker-base&#x27;)</span></span><br><span class="line"><span class="string">print(&#x27;MODEL_LOAD_OK&#x27;, m)&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>~1.1GB 落盘后，再跑一次离线模式验证（这次是真离线）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">HF_HUB_OFFLINE=1 python -c <span class="string">&quot;...CrossEncoder(&#x27;BAAI/bge-reranker-base&#x27;)...&quot;</span></span><br><span class="line"><span class="comment"># OFFLINE_LOAD_OK</span></span><br></pre></td></tr></table></figure>
+
+<p>到这里问题解决了一半——模型在了。但还有两个坑等着我们。</p>
+<h2 id="坑一：HF-HUB-OFFLINE-在-import-时就固化了，运行时改没用"><a href="#坑一：HF-HUB-OFFLINE-在-import-时就固化了，运行时改没用" class="headerlink" title="坑一：HF_HUB_OFFLINE 在 import 时就固化了，运行时改没用"></a>坑一：HF_HUB_OFFLINE 在 import 时就固化了，运行时改没用</h2><p>我们的重排器是懒加载单例：第一个请求进来才加载模型。很自然的想法是：加载前检查一下本地缓存，命中就设 <code>HF_HUB_OFFLINE=1</code>，跳过联网校验。</p>
+<p><strong>这条路走不通。</strong> <code>huggingface_hub</code> 在模块 import 时就把环境变量读进常量固化了（<code>constants.py</code>，hf_hub 0.36.2 实测）：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> huggingface_hub <span class="keyword">import</span> constants</span><br><span class="line">constants.HF_HUB_OFFLINE  <span class="comment"># import 那一刻就定死，之后改 os.environ 不影响</span></span><br></pre></td></tr></table></figure>
+
+<p>服务进程跑到一半才加载重排器，那时 <code>huggingface_hub</code> 早就被 import 过了——改环境变量是无效操作。</p>
+<p>正确做法是用<strong>参数</strong>而不是环境变量。sentence-transformers 3.3.0 的 <code>CrossEncoder</code> 构造器原生支持：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">self</span>._model = CrossEncoder(</span><br><span class="line">    model_name,</span><br><span class="line">    max_length=max_length,</span><br><span class="line">    local_files_only=cached,  <span class="comment"># 探测到本地缓存就直载，跳过所有 HEAD 请求</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>教训一句话：<strong>运行时才生效的东西，别用 import 时固化的机制去控制。</strong></p>
+<h2 id="坑二：try-to-load-from-cache-返回的是-str，不是-Path"><a href="#坑二：try-to-load-from-cache-返回的是-str，不是-Path" class="headerlink" title="坑二：try_to_load_from_cache 返回的是 str，不是 Path"></a>坑二：try_to_load_from_cache 返回的是 str，不是 Path</h2><p>“命中本地缓存”怎么探测？我们用了 huggingface_hub 自带的 <code>try_to_load_from_cache(repo_id, filename)</code>。防御性代码顺手写成了：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cached = <span class="built_in">isinstance</span>(</span><br><span class="line">    try_to_load_from_cache(model_name, <span class="string">&quot;config.json&quot;</span>), Path</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>看起来很稳，对吧？<strong>它在 hf_hub 0.36.2 里恒为 False</strong>——这个函数命中时返回的是 <code>str</code> 路径，不是 <code>pathlib.Path</code>。</p>
+<p>于是离线分支从未执行过，每个进程加载重排器前还是会对 huggingface.co 做 5 次 HEAD 重试（每次 10s 超时），白白浪费 100 多秒。</p>
+<p>这个 bug 是怎么暴露的？另一个测试任务的日志里出现了这行：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">thrown while requesting HEAD https://huggingface.co/BAAI/bge-reranker-base/resolve/main/config.json</span><br><span class="line">Retrying in 1s [Retry 1/5].</span><br></pre></td></tr></table></figure>
+
+<p>日志里的重试计数是证据，修复改成 <code>isinstance(r, (str, Path))</code> 后，同样的加载路径 <strong>10 秒内完成、零重试</strong>。</p>
+<p>教训一句话：<strong>写防御性代码前，先 <code>inspect.signature</code> &#x2F; 读一下你实际装的那个版本的源码，别凭文档直觉和记忆写。</strong></p>
+<h2 id="最终形态：离线优先-有界兜底"><a href="#最终形态：离线优先-有界兜底" class="headerlink" title="最终形态：离线优先 + 有界兜底"></a>最终形态：离线优先 + 有界兜底</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">cached = <span class="built_in">isinstance</span>(</span><br><span class="line">    try_to_load_from_cache(<span class="variable language_">self</span>._model_name, <span class="string">&quot;config.json&quot;</span>), (<span class="built_in">str</span>, Path)</span><br><span class="line">)</span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    <span class="variable language_">self</span>._model = CrossEncoder(..., local_files_only=cached)</span><br><span class="line"><span class="keyword">except</span> Exception <span class="keyword">as</span> e:</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> cached:</span><br><span class="line">        <span class="keyword">raise</span>                    <span class="comment"># 没缓存还失败 → 走既有降级（关键词打分），日志可见</span></span><br><span class="line">    <span class="variable language_">self</span>._model = CrossEncoder(...)  <span class="comment"># 缓存残缺 → 联网兜底一次，不无限重试</span></span><br></pre></td></tr></table></figure>
+
+<p>三条设计原则：</p>
+<ul>
+<li><strong>离线优先</strong>：缓存命中就不碰网络（本地推理服务的基本尊严）；</li>
+<li><strong>有界重试</strong>：联网兜底最多一次——重试风暴是限流的燃料；</li>
+<li><strong>失败可见</strong>：兜底也失败就打 WARNING 降级，绝不静默吞掉。</li>
+</ul>
+<h2 id="复盘：三条能带走的工程纪律"><a href="#复盘：三条能带走的工程纪律" class="headerlink" title="复盘：三条能带走的工程纪律"></a>复盘：三条能带走的工程纪律</h2><ol>
+<li>**”配置声称的状态”≠”系统真实状态”**。离线开关、缓存开关这类配置，启动时要有生效校验；关键能力要有生效证明（我们最后是拿 rerank_score 非 0 当证据的）。</li>
+<li><strong>降级路径必须留痕迹</strong>。静默降级最可怕的地方不是降级本身，而是测试全绿的假象——失败不打日志的降级等于没有降级，等于骗自己。</li>
+<li><strong>依赖库的”显然行为”要验证</strong>。一个返回类型（str vs Path）、一个常量固化时机，都足够让精心写的逻辑变成空转。日志里的异常重试计数，往往就是逻辑空转的指纹。</li>
+</ol>
+<hr>
+<p><em>（本文基于开源项目 pharmacy-agent-system 的真实事故复盘，所有命令与数据可复现。文中不涉及任何私密配置与凭据。）</em></p>
+
+            <hr>
+          </div>
+          <br>
+          <div>
+            
+              <p>
+                <i class="iconfont icon-inbox"></i>
+                
+                  <a class="hover-with-bg" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>
+                  &nbsp;
+                
+              </p>
+            
+            <p>
+              <i class="iconfont icon-tag"></i>
+              
+                <a class="hover-with-bg" href="/tags/Agent">Agent</a>
+              
+                <a class="hover-with-bg" href="/tags/RAG">RAG</a>
+              
+                <a class="hover-with-bg" href="/tags/%E5%B7%A5%E7%A8%8B%E7%BA%AA%E5%BE%8B">工程纪律</a>
+              
+            </p>
+            
+              <p class="note note-warning">本博客所有文章除特别声明外，均采用 <a target="_blank" href="https://zh.wikipedia.org/wiki/Wikipedia:CC_BY-SA_3.0%E5%8D%8F%E8%AE%AE%E6%96%87%E6%9C%AC" rel="nofollow noopener noopener">CC BY-SA 3.0协议</a> 。转载请注明出处！</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-none d-lg-block col-lg-2 toc-container">
+      
+  <div id="toc">
+    <p class="h4"><i class="far fa-list-alt"></i>&nbsp;目录</p>
+    <div id="tocbot"></div>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- custom -->
+
+
+<!-- Comments -->
+<div class="col-lg-7 mx-auto nopadding-md">
+  <div class="container comments mx-auto" id="comments">
+    
+  </div>
+</div>
+
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+  
+    <script src="/lib/tocbot/tocbot.min.js" ></script>
+  
+  <script src="/js/post.js" ></script>
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "一行 .env 让我的 RAG 重排器静默降级了一个多月&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>

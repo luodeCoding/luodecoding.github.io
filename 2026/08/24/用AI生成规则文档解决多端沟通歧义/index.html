@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
+  <link rel="icon" type="image/png" href="/img/avatar.png">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="description" content="一个涉世未深的小iOS">
+  <meta name="author" content="Roder">
+  <meta name="keywords" content="">
+  <title>一种 AI 时代的新型沟通方式：用 Markdown 规则文档终结多端扯皮 ~ Roder</title>
+  <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css"  >
+  <link rel="stylesheet" href="/lib/bootstrap/css/bootstrap.min.css"  >
+  <link rel="stylesheet" href="/lib/mdbootstrap/css/mdb.min.css"  >
+  <link rel="stylesheet" href="/lib/github-markdown/github-markdown.min.css"  >
+  
+<link rel="stylesheet" href="https://at.alicdn.com/t/font_1067060_qzomjdt8bmp.css">
+
+  
+    <link rel="stylesheet" href="/lib/prettify/tomorrow-night-eighties.min.css"  >
+  
+  <link rel="stylesheet" href="/css/main.css"  >
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  <header style="height: 70vh;">
+    <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand"
+       href="/">&nbsp;<strong>Roder</strong>&nbsp;</a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/">主页</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/archives/">归档</a>
+          </li>
+        
+          
+          
+          <li class="nav-item">
+            <a class="nav-link" href="/about/">关于</a>
+          </li>
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" data-toggle="modal" data-target="#modalSearch">&nbsp;&nbsp;<i
+                class="iconfont icon-search"></i>&nbsp;&nbsp;</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+
+</nav>
+
+    <div class="view intro-2" id="background"
+         style="background: url('/img/default.png')no-repeat center center;
+           background-size: cover;
+           background-attachment: fixed;">
+      <div class="full-bg-img">
+        <div class="mask rgba-black-light flex-center">
+          <div class="container text-center white-text fadeInUp">
+            <span class="h2" id="subtitle">
+              
+            </span>
+
+            
+              <br>
+              <p class="mt-3">星期一, 八月 24日 2026, 11:20 上午</p>
+            
+          </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-2"></div>
+    <div class="col-lg-8 nopadding-md">
+      <div class="py-5 z-depth-3" id="board">
+        <div class="post-content mx-auto">
+          <div class="markdown-body">
+            <h2 id="一、先说一个我踩过的坑"><a href="#一、先说一个我踩过的坑" class="headerlink" title="一、先说一个我踩过的坑"></a>一、先说一个我踩过的坑</h2><p>上个月做一个会员功能，规则是”连续包月用户，取消后已付费周期内权益保留”。规则是在群里聊定的，我（iOS）看完聊天记录的理解是：到期那一刻权益失效。Android 的理解是：取消那一刻还能用到周期末。后端的理解又是另一回事：他返回的字段里压根没有”到期时间”，只有一个”是否有效”的布尔值。</p>
+<p>联调那天三方一对，全对不上。翻聊天记录，产品原话是”取消了当然还能用到月底啊”——这句话<strong>同时支持我们三个人的三种理解</strong>。</p>
+<p>最后后端加字段、两端改逻辑，白花了两天。这种事的根源不是谁水平差，而是沟通介质有问题：<strong>群聊、语音、口头传达，天然就是模糊的、易丢失的、无法比对的。</strong> 而规则类、逻辑类的需求，恰恰是最经不起模糊的东西。</p>
+<p>尤其是一个需求涉及 iOS、Android、前端、后端好几个端的时候——同一条产品规则，后端是校验逻辑，前端是交互提示，客户端是本地展示加兜底，<strong>每个端的实现方式都不一样</strong>。没有一份统一的、精确的参照物，误解是必然，一致才是运气。</p>
+<h2 id="二、解法：规则不靠”聊”，靠一份-AI-生成的-Markdown-文档"><a href="#二、解法：规则不靠”聊”，靠一份-AI-生成的-Markdown-文档" class="headerlink" title="二、解法：规则不靠”聊”，靠一份 AI 生成的 Markdown 文档"></a>二、解法：规则不靠”聊”，靠一份 AI 生成的 Markdown 文档</h2><p>后来我在项目里换了个流程，核心就一句话：</p>
+<blockquote>
+<p><strong>任何涉及规则、逻辑的需求，先让 AI 产出一份 Markdown 规则文档，各端对着文档确认，再动手写代码。</strong></p>
+</blockquote>
+<h3 id="第-1-步：把”散装信息”喂给-AI"><a href="#第-1-步：把”散装信息”喂给-AI" class="headerlink" title="第 1 步：把”散装信息”喂给 AI"></a>第 1 步：把”散装信息”喂给 AI</h3><p>产品原话、群聊记录、旧代码里的相关逻辑，全部丢给 AI，让它输出结构化文档。关键在 prompt——这是我沉淀下来直接能抄的模板：</p>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">你是资深后端架构师。根据以下信息，输出一份【规则文档】：</span><br><span class="line"><span class="bullet">1.</span> 用编号列出核心规则，每条一句话，禁止模糊措辞</span><br><span class="line">   （&quot;尽量&quot;&quot;一般&quot;&quot;尽快&quot;这类词不允许出现）</span><br><span class="line"><span class="bullet">2.</span> 用表格列出所有边界情况：场景 / 输入 / 期望结果</span><br><span class="line"><span class="bullet">3.</span> 用表格列出各端职责：后端 / 前端 / iOS / Android 分别负责什么</span><br><span class="line"><span class="bullet">4.</span> 凡是原始信息里没说清楚的，不要自行补全，</span><br><span class="line">   统一列在文末【待确认问题】里</span><br><span class="line"></span><br><span class="line">原始信息如下：</span><br><span class="line">（粘贴产品原话 + 群聊记录 + 相关代码片段）</span><br></pre></td></tr></table></figure>
+
+<p>最后一条最重要：<strong>宁可让 AI 列出”待确认问题”，也不让它帮你脑补。</strong> 脑补出来的规则，就是下一个联调事故。</p>
+<h3 id="第-2-步：各端-Review-同一份文档"><a href="#第-2-步：各端-Review-同一份文档" class="headerlink" title="第 2 步：各端 Review 同一份文档"></a>第 2 步：各端 Review 同一份文档</h3><p>文档发到群里，各端和产品对着同一份确认。关键变化是：以前的争论是”A 的记忆 vs B 的记忆”，现在的争论是”文档第 3 条这么写对不对”——<strong>歧义在写下来的那一刻就暴露了，而不是在联调那天。</strong></p>
+<p>确认完一条改一条，改完版本号 +1，变更记录写在文末。</p>
+<h3 id="第-3-步：文档即开发依据，也即是验收标准"><a href="#第-3-步：文档即开发依据，也即是验收标准" class="headerlink" title="第 3 步：文档即开发依据，也即是验收标准"></a>第 3 步：文档即开发依据，也即是验收标准</h3><p>开发对着文档写，联调对着文档对，出问题先看文档：文档错了改文档（升版本），代码错了改代码。扯皮空间基本归零。</p>
+<h2 id="三、前后对比，差距有多大"><a href="#三、前后对比，差距有多大" class="headerlink" title="三、前后对比，差距有多大"></a>三、前后对比，差距有多大</h2><table>
+<thead>
+<tr>
+<th></th>
+<th>传统沟通（群聊&#x2F;口头）</th>
+<th>AI 规则文档</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>歧义暴露时机</td>
+<td>联调那天</td>
+<td>写下来的那一刻</td>
+</tr>
+<tr>
+<td>规则变更</td>
+<td>淹没在聊天记录里</td>
+<td>版本号 + 变更记录，可追溯</td>
+</tr>
+<tr>
+<td>各端职责</td>
+<td>靠猜，靠互相问</td>
+<td>文档里白纸黑字分好</td>
+</tr>
+<tr>
+<td>新人接手</td>
+<td>找人问，看缘分</td>
+<td>直接读文档</td>
+</tr>
+<tr>
+<td>喂给 AI 写代码</td>
+<td>口头描述，丢三落四</td>
+<td>文档直接作为 prompt 上下文</td>
+</tr>
+<tr>
+<td>维护成本</td>
+<td>低（但隐性成本极高）</td>
+<td>以前高，现在 AI 扛掉了大半</td>
+</tr>
+</tbody></table>
+<h2 id="四、为什么这件事以前做不起来，现在能成？"><a href="#四、为什么这件事以前做不起来，现在能成？" class="headerlink" title="四、为什么这件事以前做不起来，现在能成？"></a>四、为什么这件事以前做不起来，现在能成？</h2><p>“写文档”不是新发明。以前没人愿意写规则文档，不是不知道有用，是<strong>嫌麻烦</strong>：整理半小时起步，规则一变文档就腐化，最后大家又回到群里聊天。文档这东西，死于维护成本。</p>
+<p>AI 改变的是成本结构：生成 30 秒，改版本一句话的事，格式比人工整，还能直接喂回给 AI 生成代码和测试用例。<strong>以前写文档是负担，现在写文档是杠杆。</strong></p>
+<p>而且它顺带治好了几个老毛病：信息转述衰减（所有人读同一份，没有二手消息）、测试缺依据（QA 直接拿边界情况表格转用例）、多端实现不一致（各端只看自己那栏职责）。</p>
+<h2 id="五、几个坑，提前说"><a href="#五、几个坑，提前说" class="headerlink" title="五、几个坑，提前说"></a>五、几个坑，提前说</h2><ol>
+<li><strong>AI 会”一本正经地补全”。</strong> 你没说的规则它敢帮你圆。所以初稿必须逐条人工确认，尤其是数字、顺序、互斥关系这类硬逻辑。这和我上一篇说的”细心”是同一个道理——AI 的产出，人必须把关。</li>
+<li><strong>文档必须有 owner 和版本。</strong> 谁都能改等于没人负责。我们的约定：谁的需求谁维护，改动必须升版本号。</li>
+<li><strong>别贪大。</strong> 一份文档只覆盖一个规则域。”会员到期规则”是一份，”订单全部规则”没人看。</li>
+<li><strong>文档是起点不是终点。</strong> 它替代不了联调和 Code Review，只是让两者有了共同参照物。</li>
+</ol>
+<h2 id="六、写在最后"><a href="#六、写在最后" class="headerlink" title="六、写在最后"></a>六、写在最后</h2><p>回头看，这个变化挺本质的：</p>
+<p>以前的协作是”<strong>人对人</strong>“——规则活在聊天记录和各自的理解里；现在是”<strong>人对文档，文档对人</strong>“——规则活在一份所有人共享的、精确的、可追溯的文本里。</p>
+<p>而 AI 的角色很有意思：它既是文档的生产者，也是文档的消费者。写代码时把规则文档喂给它，比口头描述靠谱十倍。<strong>一份 Markdown，同时成了人和 AI 的共同语言。</strong></p>
+<p>如果你团队也有”联调时才发现理解不一致”的老毛病，建议从下一个需求开始试一次：先出文档，再写代码。成本几乎为零，省下的扯皮时间，可能比你想象的多得多。</p>
+<hr>
+<p><em>相关阅读：<a href="/2026/08/24/AI%E6%97%B6%E4%BB%A3%E6%AF%94%E5%BC%80%E5%8F%91%E7%BB%8F%E9%AA%8C%E6%9B%B4%E9%87%8D%E8%A6%81%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B/">《AI 时代，比开发经验更重要的三件事》</a></em></p>
+
+            <hr>
+          </div>
+          <br>
+          <div>
+            
+              <p>
+                <i class="iconfont icon-inbox"></i>
+                
+                  <a class="hover-with-bg" href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB">技术分享</a>
+                  &nbsp;
+                
+              </p>
+            
+            <p>
+              <i class="iconfont icon-tag"></i>
+              
+                <a class="hover-with-bg" href="/tags/AI">AI</a>
+              
+                <a class="hover-with-bg" href="/tags/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7">效率工具</a>
+              
+                <a class="hover-with-bg" href="/tags/%E5%9B%A2%E9%98%9F%E5%8D%8F%E4%BD%9C">团队协作</a>
+              
+                <a class="hover-with-bg" href="/tags/%E5%89%8D%E7%AB%AF">前端</a>
+              
+            </p>
+            
+              <p class="note note-warning">本博客所有文章除特别声明外，均采用 <a target="_blank" href="https://zh.wikipedia.org/wiki/Wikipedia:CC_BY-SA_3.0%E5%8D%8F%E8%AE%AE%E6%96%87%E6%9C%AC" rel="nofollow noopener noopener">CC BY-SA 3.0协议</a> 。转载请注明出处！</p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-none d-lg-block col-lg-2 toc-container">
+      
+  <div id="toc">
+    <p class="h4"><i class="far fa-list-alt"></i>&nbsp;目录</p>
+    <div id="tocbot"></div>
+  </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- custom -->
+
+
+<!-- Comments -->
+<div class="col-lg-7 mx-auto nopadding-md">
+  <div class="container comments mx-auto" id="comments">
+    
+  </div>
+</div>
+
+    
+  </main>
+
+  
+    <a class="z-depth-1" id="scroll-top-button" href="#" role="button">
+      <i class="fa fa-chevron-up scroll-top-arrow" aria-hidden="true"></i>
+    </a>
+  
+
+  
+    <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v"
+                 for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+  <footer class="mt-5">
+  <div class="text-center py-3">
+    <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><b>Hexo</b></a>
+    <i class="iconfont icon-love"></i>
+    <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"> <b>Fluid</b></a>
+    <br>
+    
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="/lib/jquery/jquery.min.js" ></script>
+<script src="/lib/popper/popper.min.js" ></script>
+<script src="/lib/bootstrap/js/bootstrap.min.js" ></script>
+<script src="/lib/mdbootstrap/js/mdb.min.js" ></script>
+<script src="/js/main.js" ></script>
+
+  <script src="/js/lazyload.js" ></script>
+
+
+  
+    <script src="/lib/tocbot/tocbot.min.js" ></script>
+  
+  <script src="/js/post.js" ></script>
+
+
+  <script src="/lib/prettify/prettify.min.js" ></script>
+  <script>
+    $(document).ready(function () {
+      $('pre').addClass('prettyprint linenums');
+      prettyPrint();
+    })
+  </script>
+
+
+  <script src="/lib/typed/typed.min.js" ></script>
+  <script>
+    var typed = new Typed('#subtitle', {
+      strings: [
+        '  ',
+        "一种 AI 时代的新型沟通方式：用 Markdown 规则文档终结多端扯皮&nbsp;",
+      ],
+      cursorChar: "_",
+      typeSpeed: 70,
+      loop: false,
+    });
+    typed.stop();
+    $(document).ready(function () {
+      $(".typed-cursor").addClass("h2");
+      typed.start();
+    });
+  </script>
+
+
+  <script src="/lib/anchor/anchor.min.js" ></script>
+  <script>
+    anchors.options = {
+      placement: "right",
+      visible: "false",
+      
+    };
+    var el = "h1,h2,h3,h4,h5,h6".split(",");
+    var res = [];
+    for (item of el) {
+      res.push(".markdown-body > " + item)
+    }
+    anchors.add(res.join(", "))
+  </script>
+
+
+
+  <script src="/js/local-search.js" ></script>
+  <script>
+    var path = "/local-search.xml";
+    var inputArea = document.querySelector("#local-search-input");
+    inputArea.onclick = function () {
+      getSearchFile(path);
+      this.onclick = null
+    }
+  </script>
+
+
+
+  <script>
+    if (/(iPhone|iPad|iPod|iOS)/i.test(navigator.userAgent) || (/Safari/i.test(navigator.userAgent) && !/Chrome/i.test(navigator.userAgent))) {
+      $("#background").css("background-attachment", "scroll");
+    }
+  </script>
+
+</body>
+</html>
