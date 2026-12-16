@@ -72,6 +72,19 @@ categories: 技术分享
 
 `.ai-memory/`、软链和各指针文件都写进 `.git/info/exclude` 的幂等块（带起止 marker）。这是**只对本机生效**的忽略规则，不会进入提交，团队其他人和 CI 完全看不到。`git status` 干净，不会误提交个人笔记。
 
+**实测**：在个人 Python 项目（有 git 仓库）上手工写出了 `.ai-memory/` 并追加了带 marker 的忽略块，验证结果：
+
+```text
+$ git check-ignore -v .ai-memory/MEMORY.md
+.git/info/exclude:11:.ai-memory/	.ai-memory/MEMORY.md
+$ git status --short
+（不出现 .ai-memory/）
+$ git ls-files .ai-memory | wc -l
+0
+```
+
+团队 `.gitignore` 零改动（`git diff --stat -- .gitignore` 为空）。前提是项目确实有 git——无 git 的项目这一步直接跳过（见第六节坑 2）。
+
 额外一层保护：写入 `CLAUDE.md` / `GEMINI.md` 这类指针前，先 `git ls-files` 查它是否已被团队追踪——已追踪就跳过并提示，不覆盖团队文件。
 
 ### 3. 原文只读、派生分离、标出处
@@ -135,6 +148,8 @@ categories: 技术分享
 - 不写 `.git/info/exclude`：项目没有 git
 
 试点验收：9 个文件齐备，`find .ai-memory -type l` 为空（确认零软链），根目录没有多出 `CLAUDE.md` / `GEMINI.md` / `.cursor` / `.claude`，原有的 `00~08` 目录和 30 多张任务卡零改动。
+
+**第二次试点（有 git 的个人 Python 项目）**：同一个做法搬到一个有 git 仓库的项目，只手工建 `.ai-memory/MEMORY.md` 和 `README.md`，并追加 `.git/info/exclude` 忽略块。这一步验证了本机隔离：`git check-ignore` 命中 `.git/info/exclude:11:.ai-memory/`，`git status` 不显示 `.ai-memory/`，`git ls-files .ai-memory` 为 0，团队 `.gitignore` 零改动。记忆仓只在本机存在，不入库、不推远端。
 
 ---
 
